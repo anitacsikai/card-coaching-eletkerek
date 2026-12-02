@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#6D3A6E">
+<title>Életkerék – Card Coaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#6D3A6E;--plum-dark:#4A2660;--plum-soft:#8B5A8C;
+  --ink:#2A2A2A;--gray:#6B6868;--paper:#F7F5F4;--lav:#EFEAEF;--lav-mid:#DDD3DE;--white:#fff;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Lato',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:8px;--r-lg:16px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.6;min-height:100vh}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--plum-dark);line-height:1.08;margin:0 0 .6rem}
+h1{font-size:clamp(2.8rem,8vw,4.6rem);letter-spacing:-.015em}
+h2{font-size:clamp(2.1rem,5vw,3rem);letter-spacing:-.01em}
+h3{font-size:1.55rem}
+h1:focus,h2:focus,h3:focus{outline:none}
+p{margin:0 0 1rem;max-width:64ch}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--plum-soft);outline-offset:2px}
+.lead{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,3vw,1.6rem);color:var(--plum);line-height:1.25;margin-bottom:1.25rem}
+.quiet{color:var(--gray)}
+.small{font-size:.875rem}
+
+/* fejléc */
+.top{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--lav-mid)}
+.top-in{max-width:1080px;margin:0 auto;padding:.65rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.6rem}
+.logo b{display:block;font-weight:700;letter-spacing:.14em;font-size:.8rem;line-height:1.1}
+.logo i{display:block;font-family:var(--serif);font-style:italic;color:var(--plum);font-size:1rem;line-height:1.1}
+.steps{display:flex;gap:.2rem}
+.steps button{background:none;border:0;padding:.45rem .85rem;border-radius:999px;color:var(--gray);cursor:pointer;font-size:.92rem}
+.steps button[aria-current=step]{background:var(--lav);color:var(--plum-dark);font-weight:700}
+.steps button:disabled{opacity:.45;cursor:default}
+.steps button:not(:disabled):not([aria-current]):hover{background:var(--lav)}
+
+.wrap{max-width:1080px;margin:0 auto;padding:1.75rem 1.25rem 4.5rem}
+
+/* gombok */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--plum);color:var(--white);border:1.5px solid var(--plum);border-radius:var(--r);padding:.8rem 1.6rem;font-weight:700;font-size:.98rem;cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s}
+.btn:hover{background:var(--plum-dark);border-color:var(--plum-dark)}
+.btn.ghost{background:transparent;color:var(--plum)}
+.btn.ghost:hover{background:var(--lav)}
+.btn:disabled{opacity:.4;cursor:default;pointer-events:none}
+.link{background:none;border:0;padding:.3rem 0;color:var(--plum);cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin-bottom:.8rem}
+.nav{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+
+/* kerék */
+.stage{display:grid;gap:1.25rem;align-items:start}
+.wheelbox svg{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
+@media(max-width:899px){
+  .top{position:static}
+  .stage .wheelbox{position:sticky;top:0;z-index:5;background:var(--paper);padding:.3rem 0 .5rem;margin:0 -1.25rem;box-shadow:0 6px 8px -6px rgba(74,38,96,.18)}
+  .stage .wheelbox svg{max-width:210px}
+}
+@media(min-width:900px){
+  .stage{grid-template-columns:minmax(0,1fr) minmax(0,490px);gap:3.5rem}
+  .stage .wheelbox{position:sticky;top:6rem}
+  .wheelbox svg{max-width:560px}
+}
+.base{fill:#F1ECF1;stroke:#fff;stroke-width:1.5}
+.fill{transform-origin:200px 200px;transform-box:view-box;transition:transform .55s cubic-bezier(.3,.7,.2,1);opacity:.92;stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.grid-l{fill:none;stroke:rgba(74,38,96,.2);stroke-width:.6}
+.outline{fill:none;stroke:var(--plum-dark);stroke-width:2.2;stroke-linejoin:round;pointer-events:none}
+.hole{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.hole-t{font-family:var(--serif);font-size:13px;fill:var(--plum-dark);text-anchor:middle;font-style:italic}
+.lbl{font:400 10.5px var(--sans);fill:var(--ink)}
+.lbl.on{font-weight:700;fill:var(--plum-dark)}
+.num{font:400 7.5px var(--sans);fill:var(--gray);text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:2px}
+.prev-arc{fill:none;stroke:var(--plum-dark);stroke-width:1.8;stroke-dasharray:3.5 3}
+.hit{fill:transparent;cursor:pointer}
+.sample-note{text-align:center;color:var(--gray);font-size:.875rem;margin:.6rem 0 0}
+
+/* bevezető */
+.intro{display:grid;gap:2rem;align-items:center}
+@media(min-width:900px){.intro{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:4rem}}
+.facts{list-style:none;margin:0 0 1.5rem;padding:0;max-width:60ch}
+.facts li{padding:.55rem 0 .55rem 1.1rem;border-left:2px solid var(--lav-mid);margin-bottom:.35rem}
+.field{display:block;margin:0 0 1.4rem;max-width:26rem}
+.field span{display:block;margin-bottom:.35rem;font-size:.92rem;color:var(--gray)}
+.field input{width:100%;padding:.75rem .9rem;border:1.5px solid var(--lav-mid);border-radius:var(--r);background:var(--white)}
+.field input:focus{outline:none;border-color:var(--plum)}
+.cta-row{display:flex;gap:.75rem;flex-wrap:wrap}
+
+/* értékelés */
+.count{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--plum);margin:0 0 .2rem}
+.qs{list-style:none;margin:.9rem 0 1.6rem;padding:0;max-width:56ch}
+.qs li{padding:.45rem 0 .45rem 1rem;border-left:2px solid var(--lav-mid);margin-bottom:.4rem;font-size:1.02rem}
+fieldset.score{border:0;margin:0;padding:0;min-width:0}
+fieldset.score legend{padding:0;margin-bottom:.9rem;font-size:.98rem;max-width:52ch}
+.scores{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;max-width:23rem}
+.scores button{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--lav-mid);background:var(--white);font-weight:700;color:var(--plum-dark);cursor:pointer;min-height:44px;transition:background .15s,color .15s,border-color .15s}
+.scores button:hover{border-color:var(--plum)}
+.scores button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+@media(min-width:900px){.scores{grid-template-columns:repeat(11,1fr);gap:.4rem;max-width:none}.scores button{min-height:0}}
+
+/* kártyák áttekintő */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.9rem;margin:1.5rem 0}
+.tile{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.85rem .6rem .75rem;background:var(--white);border:1.5px solid var(--lav-mid);border-radius:var(--r-lg);cursor:pointer;text-align:center;transition:border-color .2s,transform .2s}
+.tile:hover{border-color:var(--plum);transform:translateY(-2px)}
+.tile.suggest{border-color:var(--plum-soft)}
+.tile-name{font-weight:700;font-size:.95rem;line-height:1.25;text-align:center}
+.tile-name .dot{margin-right:.4rem;vertical-align:-.05em}
+.tile-media{width:84px;aspect-ratio:264/453;border-radius:10px;overflow:hidden;margin:.3rem 0;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#e8dcc8,#fdf6ec);border:1.5px dashed #d4c5a9}
+.tile.done .tile-media{border:1.5px solid var(--lav-mid)}
+.tile-media img{width:100%;height:100%;object-fit:cover;display:block}
+.tile-foot{font-size:.85rem;color:var(--gray);min-height:2.6em}
+.dot{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;flex:none}
+.tile-head{display:flex;align-items:center;justify-content:center;min-height:2.5em}
+.progress{color:var(--gray);margin:0 0 1rem}
+
+/* húzás */
+.draw-grid{display:grid;gap:2rem;align-items:start}
+@media(min-width:860px){.draw-grid{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:4rem}}
+.pill{display:inline-block;background:var(--lav);color:var(--plum-dark);border-radius:999px;padding:.2rem .85rem;font-size:.9rem;margin:0 0 1.2rem}
+.flip{width:min(72vw,260px);aspect-ratio:264/453;perspective:1200px;margin:0 0 1rem}
+.flip-btn{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.4,0,.2,1)}
+.flip.flipped .flip-btn{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:var(--r-lg);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 28px rgba(74,38,96,.16)}
+.face.back{display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#e8dcc8,#fdf6ec);border:1.5px solid #d4c5a9}
+.face.back::before{content:'';position:absolute;inset:8px;border-radius:10px;border:1px solid rgba(139,115,85,.35)}
+.face.back svg{opacity:.5}
+.face.front{transform:rotateY(180deg);background:var(--lav)}
+.face.front img{width:100%;height:100%;object-fit:cover;display:block}
+.reflect{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.reflect.show{opacity:1;transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0 .6rem}
+.chips button{background:var(--white);border:1.5px solid var(--lav-mid);border-radius:999px;padding:.4rem .9rem;font-size:.9rem;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.chips button:not([aria-pressed=true]):hover{border-color:var(--plum)}
+label.lab{display:block;font-size:.92rem;color:var(--gray);margin:1.2rem 0 .35rem}
+textarea{width:100%;min-height:110px;padding:.8rem .9rem;border:1.5px solid var(--lav-mid);border-radius:var(--r);background:var(--white);resize:vertical;line-height:1.55}
+textarea:focus,.rowstep input:focus{outline:none;border-color:var(--plum)}
+
+/* összefoglaló */
+.sum-head{margin-bottom:1.5rem}
+.sum-grid{display:grid;gap:2rem;align-items:start}
+@media(min-width:900px){.sum-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:3.5rem}.sum-grid .wheelbox{position:sticky;top:6rem}.sum-grid .wheelbox svg{max-width:520px}}
+.sum-grid .wheelbox svg{max-width:420px}
+.legend{font-size:.875rem;color:var(--gray);text-align:center;margin:.6rem 0 0}
+.insight{margin:0 0 1.2rem}
+.rows{list-style:none;margin:0 0 1.5rem;padding:0;border-top:1px solid var(--lav-mid)}
+.row{padding:.8rem 0;border-bottom:1px solid var(--lav-mid);break-inside:avoid}
+.row-main{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:.4rem .8rem;align-items:center}
+.rname{display:flex;align-items:center;gap:.55rem;font-weight:700}
+.rscore{white-space:nowrap}
+.rscore b{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--plum-dark)}
+.delta{color:var(--gray);font-size:.85rem;margin-left:.25rem}
+.thumb{width:34px;aspect-ratio:264/453;padding:0;border:1.5px solid var(--lav-mid);border-radius:5px;overflow:hidden;cursor:pointer;background:var(--lav);display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.none{border-style:dashed;cursor:default}
+.yn{display:flex;gap:.3rem}
+.yn button{border:1.5px solid var(--lav-mid);background:var(--white);border-radius:999px;padding:.25rem .8rem;font-size:.88rem;cursor:pointer}
+.yn button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+@media(max-width:560px){
+  .row-main{grid-template-columns:minmax(0,1fr) auto}
+  .rname{grid-column:1}.rscore{grid-column:2;text-align:right}
+  .thumb{grid-column:1;justify-self:start}.yn{grid-column:2}
+}
+.rnote{margin:.55rem 0 0;font-size:.95rem;color:var(--gray);max-width:none;white-space:pre-wrap}
+.rowstep{display:block;margin-top:.6rem}
+.rowstep span{display:block;font-size:.88rem;color:var(--gray);margin-bottom:.25rem}
+.rowstep input{width:100%;padding:.6rem .75rem;border:1.5px solid var(--lav-mid);border-radius:var(--r);background:var(--white)}
+.next-steps{margin:2rem 0 0;padding:0;list-style:none}
+.next-steps li{margin-bottom:.8rem;max-width:62ch}
+.next-steps b{color:var(--plum-dark)}
+.sign{margin-top:2rem;padding:1.4rem 1.5rem;background:var(--white);border:1.5px solid var(--lav-mid);border-radius:var(--r-lg);max-width:62ch}
+.sign p:last-of-type{margin-bottom:1rem}
+.script{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--plum-dark);margin:0 0 .8rem}
+.act-row{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.8rem}
+
+/* belépő kód */
+.gate{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,var(--paper),var(--lav));display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.gate-box{background:var(--white);border-radius:var(--r-lg);padding:2.2rem 1.8rem;max-width:380px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(109,58,110,.15)}
+.gate-box h1{font-size:2.4rem;margin:.6rem 0 .3rem}
+.gate-box input{width:100%;margin:1rem 0 .4rem;padding:.8rem 1rem;border:1.5px solid var(--lav-mid);border-radius:var(--r);text-align:center;background:var(--paper)}
+.gate-box input:focus{outline:none;border-color:var(--plum)}
+.gate-err{color:#a12d2d;font-size:.88rem;min-height:1.4em;margin:0 0 .6rem}
+
+/* nagyítás */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(20,10,25,.9);display:flex;align-items:center;justify-content:center;padding:1rem}
+.lb img{max-width:92vw;max-height:88vh;border-radius:var(--r-lg);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb button{position:absolute;top:.8rem;right:.8rem;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:1.3rem;cursor:pointer}
+
+@media(prefers-reduced-motion:reduce){
+  .fill,.flip-btn,.reflect{transition:none}
+}
+
+
+.sum-head{margin-bottom:.5rem}
+.how{margin:2rem 0 .8rem}
+.next-steps{margin:0 0 2rem}
+.next-steps.cols{columns:2;column-gap:2.5rem}
+.next-steps.cols li{break-inside:avoid;max-width:none}
+@media(max-width:800px){.next-steps.cols{columns:1}}
+.sign{margin-top:1rem}
+.focus-cta{margin:1.8rem 0 0}
+.fp{background:var(--white);border:1.5px solid var(--lav-mid);border-radius:var(--r-lg);padding:1.4rem 1.5rem;margin:1.5rem 0}
+.fp h3{display:flex;align-items:center;gap:.6rem;margin:0 0 1rem}
+.fp h4{font-family:var(--serif);font-size:1.15rem;margin:0 0 .5rem;color:var(--plum-dark)}
+.fp-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.5rem;align-items:start;margin-bottom:1rem}
+@media(max-width:640px){.fp-grid{grid-template-columns:1fr}}
+.fp-cards{display:flex;gap:1rem}
+.fig{margin:0;width:128px;text-align:center}
+.fig figcaption{font-size:.8rem;color:var(--gray);margin-top:.4rem}
+.mini{display:block;width:100%;padding:0;border:1.5px solid var(--lav-mid);border-radius:8px;overflow:hidden;cursor:pointer;background:var(--lav);aspect-ratio:264/453}
+.mini img{width:100%;height:100%;object-fit:cover;display:block}
+.flip.small{width:128px;max-width:none;margin:0}
+.fp .qs{margin:0 0 1rem}
+.pill.s{margin:0;font-size:.85rem;font-family:var(--sans)}
+.stepin{width:100%;padding:.6rem .75rem;border:1.5px solid var(--lav-mid);border-radius:var(--r);background:var(--white)}
+.busy{position:fixed;inset:0;z-index:300;background:rgba(74,38,96,.88);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.6rem}
+.busy[hidden]{display:none}
+#report{position:absolute;left:-10000px;top:0;width:794px;background:#fff;color:#2A2A2A;font-family:Lato,Arial,sans-serif;font-size:13px;line-height:1.45}
+.rpage{width:794px;min-height:1123px;box-sizing:border-box;padding:48px 56px;background:#fff;position:relative}
+.rhd{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #E5D9E5;padding-bottom:12px;margin-bottom:22px}
+.rbrand{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.06em;font-size:12px;color:#4A2660}
+.rbrand i{display:block;font-weight:400;font-style:italic;letter-spacing:0;font-family:Georgia,serif;font-size:11px;color:#777}
+.rdate{color:#777;font-size:12px}
+#report h1{font-family:Georgia,serif;font-size:34px;color:#4A2660;margin:0 0 2px;font-weight:600}
+#report h2{font-family:Georgia,serif;font-size:28px;color:#4A2660;margin:0 0 18px;font-weight:600;display:flex;align-items:center;gap:10px}
+#report h3{font-family:Georgia,serif;font-size:17px;color:#4A2660;margin:18px 0 6px}
+#report .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;flex:none}
+.rs{font-size:15px;color:#777;font-family:Lato,Arial,sans-serif;font-weight:400}
+.rsub{margin:0 0 10px;color:#777}
+.rwheel{display:block;width:430px;height:430px;margin:0 auto}
+.rleg{text-align:center;font-size:11px;color:#777;margin:4px 0}
+.rins{text-align:center;margin:8px 0 14px}
+.rtab{width:100%;border-collapse:collapse}
+.rtab td{padding:3px 6px;border-bottom:1px solid #E5D9E5;vertical-align:middle}
+.rtab thead td{font-weight:700;color:#4A2660}
+.rtab .sc{white-space:nowrap}.rtab .dl{color:#777;font-size:11px}
+.rtab img{height:34px;width:auto;display:block}
+.rgen{margin-top:14px;font-size:12px}.rn{margin:3px 0}
+.rfp{display:flex;gap:26px;align-items:flex-start}
+.rcards{display:flex;gap:14px;flex:none}
+.rcards figure{margin:0;width:150px;text-align:center}
+.rcards img{width:150px;height:auto;display:block;border-radius:8px;border:1px solid #E5D9E5}
+.rcards figcaption{font-size:11px;color:#777;margin-top:4px}
+.rph{width:150px;height:257px;border:1.5px dashed #E5D9E5;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#999;font-size:11px}
+.rq{margin:0;padding-left:18px}.rq li{margin-bottom:6px}
+.rqs{flex:1}.rqs h3:first-child{margin-top:0}
+.rbox{border:1.5px solid #E5D9E5;border-radius:8px;min-height:90px;padding:10px 12px;white-space:pre-wrap}
+.rnext{list-style:none;padding:0;margin:14px 0 24px}.rnext li{margin-bottom:12px}.rnext b{color:#4A2660}
+.rsign{border:1.5px solid #E5D9E5;border-radius:12px;padding:18px 22px}
+.rscr{font-family:Georgia,serif;font-style:italic;font-size:22px;color:#4A2660;margin:0 0 8px}
+.rcon{color:#777;font-size:12px;margin:10px 0 0}
+
+.choose{font-size:1.5rem;margin:1.6rem 0 .8rem}
+.choices{display:grid;gap:1rem}
+@media(min-width:560px){.choices{grid-template-columns:1fr 1fr}}
+.choice{background:var(--white);border:1.5px solid var(--lav-mid);border-radius:var(--r-lg);padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.7rem}
+.choice h3{margin:0;font-size:1.35rem}
+.choice p{margin:0;font-size:.95rem}
+.choice .btn{margin-top:auto;align-self:flex-start}
+.rhow{padding-left:20px;margin:6px 0 0}.rhow li{margin-bottom:8px}
+.rscale{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.rscale span{width:30px;height:30px;border:1.5px solid #8E7A90;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
+.rslot{width:302px;height:454px;border:2px dashed #8E7A90;border-radius:12px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;color:#999;font-size:12px;flex:none;box-sizing:border-box}
+.rline{border-bottom:1px solid #B9A9BA;height:30px}
+/* nyomtatás: a jelentés */
+@media print{
+  @page{margin:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  body>*:not(#report){display:none!important}
+  #report{display:block!important;position:static!important;left:auto!important;width:auto!important}
+  .rpage{break-after:page;page-break-after:always;min-height:0;width:210mm;height:296mm;overflow:hidden}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cc-logo" viewBox="0 0 40 40" fill="none">
+    <path d="M20 6C16 6 13 9 13 13c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z" fill="#6D3A6E"/>
+    <path d="M20 22c-4 0-7 3-7 7s3 7 7 7 7-3 7-7-3-7-7-7z" fill="#6D3A6E" opacity="0.4"/>
+    <path d="M9 14c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5z" fill="#6D3A6E" opacity="0.2"/>
+    <path d="M31 14c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5z" fill="#6D3A6E" opacity="0.2"/>
+  </symbol>
+</svg>
+
+<div class="gate" id="gate" hidden>
+  <div class="gate-box" id="gateForm">
+    <svg width="40" height="40" aria-hidden="true"><use href="#cc-logo"/></svg>
+    <h1>Életkerék</h1>
+    <p class="lead" style="margin:0">Add meg a belépő kódot</p>
+    <label for="gateInput" class="quiet small" style="display:block;margin-top:.8rem">A kódot a vásárlás utáni e-mailben találod.</label>
+    <input id="gateInput" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="gateErr">
+    <p class="gate-err" id="gateErr" role="alert"></p>
+    <button class="btn" type="button" id="gateBtn" style="width:100%">Belépés</button>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <div class="logo"><svg width="32" height="32" aria-hidden="true"><use href="#cc-logo"/></svg><div><b>CARD COACHING</b><i>Kártyákkal másként</i></div></div>
+    <nav class="steps" id="steps" aria-label="Lépések" hidden></nav>
+  </div>
+</header>
+
+<main id="app"></main>
+<div id="report" aria-hidden="true"></div>
+<div id="busy" class="busy" hidden>PDF készül…</div>
+
+<div class="lb" id="lb" hidden><button type="button" aria-label="Bezárás" id="lbX">✕</button><img id="lbImg" alt="" crossorigin="anonymous"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ===== BEÁLLÍTÁSOK – ezeket állítsd át, ha kell ===== */
+const CONFIG = {
+  // Itt vannak a kártyaképek (ugyanaz, mint az appban). Fájlnév: eroforrasok_1.jpg … eroforrasok_72.jpg
+  BASE_URL: 'https://raw.githubusercontent.com/anitacsikai/card-coaching/main/',
+  DECK_COUNT: 72,
+  // Belépő kódok (kis- és nagybetű mindegy). Üres lista = nincs kód, bárki megnyithatja.
+  ACCESS_CODES: ['eletkerek'],
+  // Az "Érdekel" gomb ide visz az összefoglaló végén
+  CONTACT_URL: 'https://cardcoaching.hu',
+  STORE: 'cc_eletkerek_v1',
+  HIST: 'cc_eletkerek_hist_v1',
+  ACCESS: 'cc_eletkerek_access'
+};
+
+/* ===== TARTALOM (a PDF-ből) ===== */
+const AREAS = [
+ {name:'Életmód', short:'Életmód', q:['Hogyan érzed magad a mindennapjaidban?','Mi az, ami energiát ad, és mi az, ami inkább kimerít?','Van-e olyan szokásod, amin változtatni szeretnél?']},
+ {name:'Pénzügyek', short:'Pénzügyek', q:['Mennyire érzed biztonságban magad pénzügyi szempontból?','Mi az, amit jól csinálsz, és mi az, amin fejlesztenél?','Milyen új lehetőségeket látsz a pénzügyeidben?']},
+ {name:'Egészség & sport', short:'Egészség', q:['Hogyan gondoskodsz jelenleg a testedről?','Van-e mozgásforma vagy életmódbeli változtatás, ami hiányzik?','Mi lenne az első apró lépés az egészséged javítására?']},
+ {name:'Önfejlesztés', short:'Önfejlesztés', q:['Miben szeretnél fejlődni a közeljövőben?','Mik azok a készségek, amelyeket szívesen elsajátítanál?','Hogyan tudsz több időt adni magadnak a tanulásra?']},
+ {name:'Karrier', short:'Karrier', q:['Mennyire vagy elégedett a munkáddal vagy a jelenlegi szerepeddel?','Van-e olyan terület, ahol kihívásra vágysz?','Hogyan tudnád közelebb vinni a karrieredet az álmaidhoz?']},
+ {name:'Barátságok', short:'Barátságok', q:['Mennyire érzed támogató közegnek a baráti kapcsolataidat?','Van-e kapcsolat, amit szeretnél megerősíteni?','Milyen baráti élmények hiányoznak most az életedből?']},
+ {name:'Család', short:'Család', q:['Hogyan jellemeznéd a családi kapcsolataidat?','Mi az, amit szívesen megosztanál többet a családoddal?','Milyen új szokást vezetnél be a családi életben?']},
+ {name:'Szerelmi kapcsolat', short:'Szerelem', q:['Milyen a jelenlegi szerelmi kapcsolatod vagy a párkapcsolathoz való viszonyod?','Mi az, ami most a leginkább tápláló ebben a kapcsolatban?','Mi az, amin szívesen változtatnál?']},
+ {name:'Spiritualitás', short:'Spiritualitás', q:['Hogyan kapcsolódsz önmagadhoz és a belső világodhoz?','Van-e olyan gyakorlatod (pl. meditáció, ima, természetben töltött idő), ami segít?','Mi segítene abban, hogy közelebb kerülj a belső békéhez?']},
+ {name:'Hobbi', short:'Hobbi', q:['Mennyire adsz teret a hobbijaidnak és örömteli tevékenységeidnek?','Van-e olyan elfoglaltság, amire régóta vágysz, de nem kezdtél bele?','Mit teszel azért, hogy a kreativitásod kibontakozzon?']},
+ {name:'Személyes növekedés', short:'Növekedés', q:['Milyen belső változásokat tapasztalsz mostanában?','Hol szeretnéd magad egy év múlva látni?','Mi az a felismerés, amit most azonnal beépítenél a mindennapjaidba?']},
+ {name:'Tervezés', short:'Tervezés', q:['Hogyan tervezed a napjaidat, heteidet, éveidet?','Mi az, ami jól működik a tervezésben, és mi az, ami nem?','Hogyan tudnál tudatosabban közelíteni a céljaidhoz?']}
+];
+const COLORS=['#C78FA9','#D9A38B','#D7BE7D','#A9C48A','#7FBFA3','#78B7BA','#7FA6CF','#9A97D1','#B592CF','#CF8FC0','#D98C98','#C29A7A'];
+const LENSES = [
+ {t:'Érzelmek és testérzetek', q:['Mit érzel, amikor ránézel a kártyára – és mit üzen ez az érzés a helyzeteddel kapcsolatban?','Hol érzed a testedben a kártya üzenetét? (pl. szív, gyomor, fej – mit jelenthet ez számodra?)']},
+ {t:'Múlt – jelen – jövő', q:['Mire emlékeztetett a kártya a múltadból? Van-e egy emlék, ami eszedbe jut róla?','Hogyan tükrözi a kártya a jelenlegi helyzetedet?','Ha a kártya a jövődről szólna, mit mutatna meg?']},
+ {t:'Archetípusok és szerepek', q:['Ha a kártya egy szereplő lenne a történetedben, ki lenne ő? Milyen üzenetet hozna?','Mit mutat meg a kártya abból, hogy most milyen szerepben vagy az életedben?','Milyen másik szerepbe hív, amit még nem próbáltál ki?']},
+ {t:'Cselekvés és döntés', q:['Mit mond a kártya: mi az, amit ideje elengedni?','Miben hív változtatásra vagy bátor lépésre?','Ha a kártya egy tanácsot adna, mi lenne az?']},
+ {t:'Erőforrás és lehetőség', q:['Milyen erőforrást vagy belső képességet jelez a kártya, amit most érdemes mozgósítanod?','Mit mutat meg abból, hogy van benned több, mint amit eddig láttál?','Hogyan támogatná ez a szimbólum abban, hogy előrelépj?']}
+];
+const NEXT = [
+ ['Cselekvési terv','Válassz ki egy-három területet, ahol dolgoznál, és írj mindegyikhez egy konkrét, megvalósítható lépést.'],
+ ['Rendszeres visszatekintés','Töltsd ki újra havonta, negyedévente vagy évente. A kerekeden látni fogod, merre mozdultál.'],
+ ['Rugalmasság','Ha valami nem működik, ne félj változtatni. A hosszú távú fejlődéshez ez kulcsfontosságú.'],
+ ['Támogató kör','Keress olyan embereket, akik segítenek a céljaid elérésében: barátot, családtagot vagy mentorálócsoportot.'],
+ ['Tudatos jelenlét','Szánj időt a megállásra és az önreflexióra. Ez segít megtartani az önfókuszt és csökkenti a stresszt.'],
+ ['Tanulás','Nyiss új készségek felé: kurzus, könyv vagy gyakorlat. A tanulás serkenti az agyat, és új perspektívákat ad.']
+];
+
+/* ===== KERÉK GEOMETRIA ===== */
+const R=150, R0=36, CX=200, CY=200;
+const rOf = s => R0 + (R-R0)*s/10;
+const kOf = s => s==null ? 0 : rOf(s)/R;
+const polar=(r,a)=>{const t=a*Math.PI/180;return [(CX+r*Math.sin(t)).toFixed(2),(CY-r*Math.cos(t)).toFixed(2)];};
+const P=(r,a)=>polar(r,a).join(',');
+const secPath=(a1,a2,r)=>`M${CX},${CY}L${P(r,a1)}A${r},${r} 0 0 1 ${P(r,a2)}Z`;
+const annPath=(a1,a2,r1,r2)=>`M${P(r2,a1)}A${r2},${r2} 0 0 1 ${P(r2,a2)}L${P(r1,a2)}A${r1},${r1} 0 0 0 ${P(r1,a1)}Z`;
+
+function wheelSVG(o){
+  o=o||{};
+  const pfx=o.pfx||'w';
+  let defs='',base='',fills='',lbls='',hit='',prev='';
+  AREAS.forEach((a,i)=>{
+    const a1=i*30, a2=a1+30, upper=[0,1,2,9,10,11].includes(i);
+    base+=`<path class="base" d="${secPath(a1,a2,R)}"/>`;
+    fills+=`<path class="fill" data-i="${i}" d="${secPath(a1,a2,R)}" fill="${COLORS[i]}" style="transform:scale(0)"/>`;
+    if(upper){const rl=R+14;defs+=`<path id="${pfx}l${i}" d="M${P(rl,a1+1)}A${rl},${rl} 0 0 1 ${P(rl,a2-1)}"/>`;}
+    else{const rl=R+27;defs+=`<path id="${pfx}l${i}" d="M${P(rl,a2-1)}A${rl},${rl} 0 0 0 ${P(rl,a1+1)}"/>`;}
+    lbls+=`<text class="lbl" data-i="${i}"><textPath href="#${pfx}l${i}" startOffset="50%" text-anchor="middle">${a.short}</textPath></text>`;
+    if(o.interactive) hit+=`<path class="hit" data-act="goto" data-i="${i}" d="${annPath(a1,a2,R0,R+30)}"/>`;
+    if(o.prev && o.prev[i]!=null){const r=rOf(o.prev[i]);prev+=`<path class="prev-arc" d="M${P(r,a1+1.5)}A${r},${r} 0 0 1 ${P(r,a2-1.5)}"/>`;}
+  });
+  let grid='';
+  for(let s=1;s<=10;s++) grid+=`<circle class="grid-l" cx="${CX}" cy="${CY}" r="${rOf(s)}"/>`;
+  for(let i=0;i<12;i++) grid+=`<line class="grid-l" x1="${P(R0,i*30).split(',')[0]}" y1="${P(R0,i*30).split(',')[1]}" x2="${P(R,i*30).split(',')[0]}" y2="${P(R,i*30).split(',')[1]}"/>`;
+  let nums='';
+  [2,4,6,8,10].forEach(s=>{nums+=`<text class="num" x="${CX}" y="${(CY-rOf(s)+3).toFixed(1)}">${s}</text>`;});
+  const desc = o.desc ? `<title>${esc(o.desc)}</title>` : '';
+  return `<svg viewBox="0 0 400 400" role="img" aria-label="Életkerék diagram">${desc}<defs>${defs}</defs>
+  <g>${base}</g><g>${fills}</g><g>${grid}</g>${nums}${prev}
+  <path class="outline" id="${pfx}out" d=""/>
+  <circle class="hole" cx="${CX}" cy="${CY}" r="${R0}"/><text class="hole-t" x="${CX}" y="${CY+4}">Életkerék</text>
+  <g>${lbls}</g><g>${hit}</g></svg>`;
+}
+function paintWheel(root,scores,active,pfx){
+  root=root||document;pfx=pfx||'w';
+  root.querySelectorAll('.fill').forEach(p=>{p.style.transform='scale('+kOf(scores[+p.dataset.i])+')';});
+  root.querySelectorAll('.lbl').forEach(t=>t.classList.toggle('on',+t.dataset.i===active));
+  const out=root.querySelector('#'+pfx+'out');
+  if(out) out.setAttribute('d', active==null?'':annPath(active*30+.8,active*30+29.2,R0,R));
+}
+
+/* ===== ÁLLAPOT ===== */
+const $=(s,r)=>(r||document).querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n;}catch(e){return Math.floor(Math.random()*n);}};
+const blank=()=>({id:Date.now().toString(36)+rnd(1e6).toString(36),started:new Date().toISOString(),name:'',
+  scores:Array(12).fill(null),cards:Array(12).fill(null),notes:Array(12).fill(''),lens:Array(12).fill(0),
+  cards2:Array(12).fill(null),notes2:Array(12).fill(''),work:Array(12).fill(null),steps:Array(12).fill(''),general:'',view:'intro',resume:null,cur:0});
+let S=blank();
+function load(){try{const j=JSON.parse(localStorage.getItem(CONFIG.STORE)||'null');if(j&&Array.isArray(j.scores)&&j.scores.length===12){S=Object.assign(blank(),j);}}catch(e){}}
+function save(){try{localStorage.setItem(CONFIG.STORE,JSON.stringify(S));}catch(e){}}
+function histGet(){try{return JSON.parse(localStorage.getItem(CONFIG.HIST)||'[]')||[];}catch(e){return [];}}
+function histUpsert(){
+  if(!allScored())return;
+  try{const h=histGet().filter(x=>x.id!==S.id);h.push({id:S.id,ts:S.started,scores:S.scores.slice()});
+    localStorage.setItem(CONFIG.HIST,JSON.stringify(h.slice(-20)));}catch(e){}
+}
+const allScored=()=>S.scores.every(x=>x!=null);
+const cardUrl=n=>CONFIG.BASE_URL+'eroforrasok_'+n+'.jpg';
+const fmtDate=d=>new Date(d).toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric'});
+const app=$('#app');
+
+/* ===== NÉZETEK ===== */
+function go(v,keepScroll){
+  S.view=v; if(v!=='intro') S.resume=v; save(); render(keepScroll);
+}
+function render(keepScroll){
+  ({intro:rIntro,rate:rRate,cards:rCards,draw:rDraw,summary:rSummary,focus:rFocus}[S.view]||rIntro)();
+  renderSteps();
+  if(!keepScroll){window.scrollTo(0,0);}
+  const f=app.querySelector('[data-focus]'); if(f) f.focus({preventScroll:true});
+}
+function renderSteps(){
+  const nav=$('#steps'); const v=S.view; nav.hidden=(v==='intro');
+  const cur=v==='draw'?'cards':v, done=allScored();
+  nav.innerHTML=[['rate','Értékelés',true],['cards','Kártyák',done],['summary','Összefoglaló',done],['focus','Következő lépések',done&&S.work.some(w=>w===true)]]
+   .map(([k,t,ok])=>`<button type="button" data-act="nav" data-v="${k}" ${ok?'':'disabled'} ${cur===k?'aria-current="step"':''}>${t}</button>`).join('');
+}
+
+function rIntro(){
+  const sample=[7,4,6,8,5,7,9,3,6,5,7,4];
+  app.innerHTML=`<div class="wrap"><div class="intro">
+   <div>
+    <h1 tabindex="-1" data-focus>Életkerék</h1>
+    <p class="lead">átfogó kép az életedről</p>
+    <p>Végignézed az életed tizenkét területét. Mindegyiknél pontozod magad 0 és 10 között, aztán húzol egy kártyát, és hagyod, hogy megszólítson. A végén egy kereken látod, hol vagy otthon, és hol vár változás.</p>
+    <ul class="facts">
+      <li>Online számolj 40–60 perccel. Nem kell egyben végigcsinálnod, a haladásod ezen az eszközön elmentődik.</li>
+      <li>Nincs jó vagy rossz válasz. Pontozd magad őszintén, mintha egy barátodat pontoznád.</li>
+      <li>Amit online beírsz, csak ebben a böngészőben marad. Sehová nem küldjük el. A végén mentsd PDF-be, így megmarad.</li>
+    </ul>
+    <h2 class="choose">Hogyan szeretnéd csinálni?</h2>
+    <div class="choices">
+     <section class="choice">
+      <h3>Online töltöm ki</h3>
+      <p>Pontozod a területeket, a pakliból kártyát húzol, a végén kapsz egy kész kereket PDF-ben.</p>
+      <label class="field"><span>Hogy hívnak? (nem kötelező, az összefoglalón jelenik meg)</span>
+       <input type="text" id="nameIn" data-field="name" value="${esc(S.name)}" autocomplete="given-name" maxlength="60"></label>
+      <button class="btn" data-act="start">Kezdjük</button>
+     </section>
+     <section class="choice">
+      <h3>Üresen letöltöm</h3>
+      <p>Kinyomtatható PDF: tizenkét terület kérdésekkel, és mindegyiknél egy hely a kártyának. Ráteszed a saját kártyádat (például Dixitet), és kézzel töltöd ki.</p>
+      <button class="btn ghost" data-act="pdfblank">Üres PDF letöltése</button>
+     </section>
+    </div>
+    <p class="small quiet" id="pdfMsg" role="status" aria-live="polite" style="margin-top:.8rem"></p>
+   </div>
+   <div class="wheelbox" aria-hidden="true">${wheelSVG({pfx:'i'})}<p class="sample-note">Példa: így néz majd ki a tiéd.</p></div>
+  </div></div>`;
+  const w=$('.wheelbox svg',app);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>paintWheel(w,sample,null,'i')));
+}
+
+function rRate(){
+  app.innerHTML=`<div class="wrap"><div class="stage">
+    <div class="wheelbox">${wheelSVG({interactive:true})}</div>
+    <div id="ratePanel"></div></div></div>`;
+  paintWheel(app,S.scores,S.cur); ratePanel();
+}
+function ratePanel(){
+  const k=S.cur,a=AREAS[k],sc=S.scores[k];
+  $('#ratePanel').innerHTML=`
+   <p class="count">${k+1} / 12</p>
+   <h2 tabindex="-1" data-focus>${a.name}</h2>
+   <ul class="qs">${a.q.map(q=>`<li>${q}</li>`).join('')}</ul>
+   <fieldset class="score"><legend>Értékeld magad 0 és 10 között, ahol a 10 a legjobb. Légy őszinte: képzeld el, hogy egy barátodat pontozod.</legend>
+    <div class="scores">${[...Array(11).keys()].map(n=>`<button type="button" data-act="score" data-n="${n}" aria-pressed="${sc===n}" aria-label="${n} pont">${n}</button>`).join('')}</div></fieldset>
+   <div class="nav"><button class="btn ghost" data-act="prev" ${k===0?'disabled':''}>Vissza</button>
+   <button class="btn" data-act="next" id="nextBtn" ${sc==null?'disabled':''}>${k===11?'Tovább a kártyákhoz':'Következő terület'}</button></div>`;
+}
+
+function lowest3(){
+  const sc=S.scores; if(Math.max(...sc)===Math.min(...sc)) return [];
+  return sc.map((s,i)=>[s,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,3).map(x=>x[1]);
+}
+function rCards(){
+  if(!allScored()){go('rate');return;}
+  const low=lowest3(), n=S.cards.filter(Boolean).length;
+  app.innerHTML=`<div class="wrap">
+   <h2 tabindex="-1" data-focus>Kártyák</h2>
+   <p class="lead">Minden területhez húzhatsz egy kártyát, hogy új szögből lásd.</p>
+   <p>Kezdhetsz bárhol. Ahol most alacsonyabb a pontszámod, ott különösen érdemes, de a sorrend a tiéd. Egy kártyát egyszer húzhatsz területenként.</p>
+   <div class="tiles">${AREAS.map((a,i)=>{const d=S.cards[i],sg=low.includes(i)&&!d;
+     return `<button class="tile ${d?'done':''} ${sg?'suggest':''}" data-act="open" data-i="${i}">
+      <span class="tile-head"><span class="tile-name"><i class="dot" style="background:${COLORS[i]}"></i>${a.name}</span></span>
+      <span class="tile-media">${d?`<img crossorigin="anonymous" src="${cardUrl(d)}" alt="${esc(a.name)} kártyája" loading="lazy">`:`<svg width="26" height="26" opacity=".45" aria-hidden="true"><use href="#cc-logo"/></svg>`}</span>
+      <span class="tile-foot">${S.scores[i]}/10${sg?'<br>érdemes itt kezdeni':(d?'<br>kész':'')}</span></button>`;}).join('')}</div>
+   <p class="progress">${n} / 12 kártya kész</p>
+   <div class="nav"><button class="btn ghost" data-act="nav" data-v="rate">Vissza az értékeléshez</button>
+   <button class="btn ${n===12?'':'ghost'}" data-act="nav" data-v="summary">Összefoglaló</button></div></div>`;
+}
+
+const LOGO='<svg width="56" height="56" aria-hidden="true"><use href="#cc-logo"/></svg>';
+function rDraw(){
+  const k=S.cur,a=AREAS[k],d=S.cards[k];
+  app.innerHTML=`<div class="wrap">
+   <button class="link" data-act="nav" data-v="cards">← Kártyák</button>
+   <div class="draw-grid">
+    <div>
+      <h2 tabindex="-1" data-focus>${a.name}</h2>
+      <p class="pill">Pontszámod: <b>${S.scores[k]}/10</b></p>
+      <div class="flip ${d?'flipped':''}" id="flip"><button type="button" class="flip-btn" id="flipBtn" data-act="${d?'zoom':'reveal'}" aria-label="${d?'Kártya nagyítása':'Kártya húzása'}">
+        <span class="face back">${LOGO}</span><span class="face front">${d?`<img crossorigin="anonymous" src="${cardUrl(d)}" alt="A kihúzott kártya: ${esc(a.name)}">`:''}</span></button></div>
+      <p class="quiet small" id="drawHint">${d?'Koppints a kártyára a nagyításhoz.':'Szánj egy pillanatot erre a területre. Amikor kész vagy, koppints a kártyára.'}</p>
+    </div>
+    <div class="reflect ${d?'show':''}" id="reflect" ${d?'':'hidden'}>
+      <h3>Hagyd, hogy megszólítson</h3>
+      <p>Ne elemezd túl. Az első gondolat, érzés vagy emlék a jó.</p>
+      <div class="chips" id="chips"></div>
+      <ul class="qs" id="lensQs"></ul>
+      <label class="lab" for="note">Jegyzeteid ehhez a területhez</label>
+      <textarea id="note" data-field="note" placeholder="Mit üzen neked ez a kártya ezen a területen?">${esc(S.notes[k])}</textarea>
+      <div class="nav"><button class="btn" data-act="nav" data-v="cards">Kész, vissza a kártyákhoz</button></div>
+    </div></div></div>`;
+  lens();
+}
+function lens(){
+  const k=S.cur,l=S.lens[k]||0;
+  $('#chips').innerHTML=LENSES.map((x,i)=>`<button type="button" data-act="lens" data-n="${i}" aria-pressed="${i===l}">${x.t}</button>`).join('');
+  $('#lensQs').innerHTML=LENSES[l].q.map(q=>`<li>${q}</li>`).join('');
+}
+function reveal(){
+  const k=S.cur; if(S.cards[k]) return;
+  S.cards[k]=pickCard(); save();
+  const front=$('.face.front'); front.innerHTML=`<img crossorigin="anonymous" src="${cardUrl(S.cards[k])}" alt="A kihúzott kártya: ${esc(AREAS[k].name)}">`;
+  const b=$('#flipBtn'); b.dataset.act='zoom'; b.setAttribute('aria-label','Kártya nagyítása');
+  const img=front.querySelector('img'); const show=()=>{const f=$('#flip');if(f)f.classList.add('flipped');};
+  if(img.complete) show(); else {img.addEventListener('load',show,{once:true});img.addEventListener('error',show,{once:true});setTimeout(show,1500);}
+  setTimeout(()=>{const r=$('#reflect'),h=$('#drawHint');if(!r)return;r.hidden=false;requestAnimationFrame(()=>r.classList.add('show'));
+    if(h)h.textContent='Koppints a kártyára a nagyításhoz.';},900);
+}
+
+const HELP=[
+ ['Milyen lenne egy átlagos napod, ha eggyel jobban esne? Mi változna benne?','Mi az az egy szokás, ami a legtöbb energiát viszi, és mit tehetnél helyette?','Mit tudsz ma vagy ezen a héten kipróbálni belőle?'],
+ ['Mi adna most a legtöbb biztonságérzetet: egy szám, egy tartalék, egy döntés?','Mit halogattál eddig a pénzügyeidben, és mi kellene ahhoz, hogy megtedd?','Ki vagy mi segíthet abban, hogy tisztábban láss (szakember, könyv, táblázat)?'],
+ ['Milyen mozgás vagy szokás esne jól a testednek, és nem teher?','Mi állított meg eddig, és hogyan lehetne kisebbre venni a lépést?','Mikor és hol fér bele ez a héten?'],
+ ['Mit szeretnél három hónap múlva tudni vagy csinálni, amit most nem?','Mennyi időt tudsz hetente valóban erre szánni, és mikor?','Ki taníthat, vagy kivel tanulhatnál együtt?'],
+ ['Mi kellene ahhoz, hogy a munkád eggyel közelebb kerüljön ahhoz, amit szeretnél?','Mit tehetnél meg már most (beszélgetés, jelentkezés, tanulás), de eddig nem tetted?','Kitől kérhetnél visszajelzést vagy támogatást?'],
+ ['Kivel szeretnél több időt tölteni, és mi lenne egy kis lépés felé?','Mit adnál, és mit szeretnél kapni a barátságaidban?','Kinek írnál ma egy üzenetet?'],
+ ['Mit csinálnál másképp a családi életedben, ha rajtad múlna?','Milyen kis szokás vagy rituálé hozna közelebb benneteket?','Mit kérnél a családodtól, amit eddig nem mondtál ki?'],
+ ['Mire van most szükséged ebben a kapcsolatban, vagy a párkapcsolattal kapcsolatban?','Mi az, ami a te kezedben van, és mit tehetsz érte?','Mit mondanál ki nyíltan, ha biztonságban éreznéd magad?'],
+ ['Mikor kapcsolódtál utoljára igazán önmagadhoz? Mi segített?','Milyen kis gyakorlatot építenél be a napjaidba?','Mi viszi el most a csendet, és mit tudsz kikapcsolni?'],
+ ['Mit csináltál utoljára úgy, hogy elfelejtetted az időt?','Mi állít meg abban, hogy időt adj rá, és hogyan kezdhetnéd kicsiben?','Mikor lesz az első alkalom? Írd be a naptáradba.'],
+ ['Melyik belső változásodra vagy a legbüszkébb az elmúlt időszakból?','Milyen minta ismétlődik, amin szeretnél változtatni?','Mi lenne az első jele annak, hogy változtál?'],
+ ['Mi most a legfontosabb célod, és mi a következő konkrét lépése?','Mi működött eddig a tervezésben, és mit vinnél tovább?','Mikor nézed át újra a tervet? Jelölj ki egy időpontot.']
+];
+const anyWork=()=>S.work.some(w=>w===true);
+const workIdx=()=>S.work.map((w,i)=>w===true?i:-1).filter(i=>i>=0);
+const dotHTML=i=>`<i class="dot" style="background:${COLORS[i]}"></i>`;
+const LOGO_PATHS='<path d="M20 6C16 6 13 9 13 13c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z" fill="#6D3A6E"/><path d="M20 22c-4 0-7 3-7 7s3 7 7 7 7-3 7-7-3-7-7-7z" fill="#6D3A6E" opacity="0.4"/><path d="M9 14c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5z" fill="#6D3A6E" opacity="0.2"/><path d="M31 14c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5z" fill="#6D3A6E" opacity="0.2"/>';
+
+function sumData(){
+  const hist=histGet().filter(x=>x.id!==S.id), prev=hist.length?hist[hist.length-1]:null;
+  const sc=S.scores, order=sc.map((s,i)=>[s,i]);
+  const hi=Math.max(...sc), lo=Math.min(...sc);
+  const top=order.filter(x=>x[0]===hi).map(x=>AREAS[x[1]].name), bot=order.filter(x=>x[0]===lo).map(x=>AREAS[x[1]].name);
+  const join=a=>a.length<=3?a.join(', '):a.slice(0,3).join(', ')+' és még '+(a.length-3);
+  return {prev, flat:hi===lo, i1:`Legmagasabb pontszám (${hi}): ${join(top)}.`, i2:`Legalacsonyabb pontszám (${lo}): ${join(bot)}.`};
+}
+const deltaTxt=(i,prev)=>{if(!prev||prev.scores[i]==null)return '';const d=S.scores[i]-prev.scores[i];return d===0?'':(d>0?'+':'−')+Math.abs(d);};
+
+function rSummary(){
+  if(!allScored()){go('rate');return;}
+  histUpsert();
+  const {prev,flat,i1,i2}=sumData(), sc=S.scores;
+  const desc=AREAS.map((a,i)=>a.name+': '+sc[i]).join(', ');
+  app.innerHTML=`<div class="wrap">
+   <div class="sum-head"><h2 tabindex="-1" data-focus>${S.name?esc(S.name)+' életkereke':'Az életkerekem'}</h2>
+   <p class="lead" style="margin:0">${fmtDate(S.started)}</p></div>
+   <div class="sign"><p class="script">Köszönöm, hogy időt szántál magadra.</p>
+    <p>Ha nyitott vagy újabb kihívásokra, vagy segítségre van szükséged az önismereti utadon, szeretettel várlak egy egyéni beszélgetésre.</p>
+    <a class="btn" href="${CONFIG.CONTACT_URL}" target="_blank" rel="noopener">Érdekel</a>
+    <p class="small quiet" style="margin:1rem 0 0">Anita · cardcoaching.hu · info@cardcoaching.hu</p></div>
+   <h3 class="how">Hogyan tovább?</h3>
+   <ul class="next-steps cols">${NEXT.map(n=>`<li><b>${n[0]}.</b> ${n[1]}</li>`).join('')}</ul>
+   <div class="sum-grid">
+    <div class="wheelbox">${wheelSVG({pfx:'s',desc,prev:prev&&prev.scores})}
+     ${prev?`<p class="legend">A szaggatott vonal a legutóbbi kerekedet mutatja (${fmtDate(prev.ts)}).</p>`:''}</div>
+    <div>
+     <p class="insight">${flat?'Minden területet ugyanarra a pontra tettél.':i1+'<br>'+i2}</p>
+     <p class="quiet small">Jelöld meg az Igen gombbal, min szeretnél dolgozni. Ezekhez segítő kérdéseket és egy új kártyát kapsz.</p>
+     <ul class="rows">${AREAS.map((a,i)=>{
+       const d=S.cards[i],dl=deltaTxt(i,prev),w=S.work[i];
+       return `<li class="row" data-i="${i}"><div class="row-main">
+        <span class="rname">${dotHTML(i)}${a.name}</span>
+        <span class="rscore"><b>${sc[i]}</b>/10${dl?`<span class="delta">${dl}</span>`:''}</span>
+        ${d?`<button class="thumb" data-act="zoom" data-i="${i}" aria-label="${esc(a.name)} kártyájának nagyítása"><img crossorigin="anonymous" src="${cardUrl(d)}" alt=""></button>`:`<span class="thumb none" aria-hidden="true"></span>`}
+        <span class="yn" role="group" aria-label="Szeretnél rajta dolgozni: ${esc(a.name)}"><button type="button" data-act="work" data-i="${i}" data-v="1" aria-pressed="${w===true}">Igen</button><button type="button" data-act="work" data-i="${i}" data-v="0" aria-pressed="${w===false}">Nem</button></span></div>
+        ${S.notes[i]?`<p class="rnote">${esc(S.notes[i])}</p>`:''}</li>`;}).join('')}</ul>
+     <label class="lab" for="gen">Gondolatok a kerékhez</label>
+     <textarea id="gen" data-field="general">${esc(S.general)}</textarea>
+    </div></div>
+   <div class="focus-cta" id="toFocus" ${anyWork()?'':'hidden'}><button class="btn" data-act="tofocus">Tovább: amin dolgozni szeretnél</button></div>
+   <p class="quiet" id="noWork" ${anyWork()?'hidden':''}>Jelölj meg legalább egy területet az Igen gombbal, és megjelenik a következő oldal.</p>
+   ${actRow()}
+  </div>`;
+  const w=$('.wheelbox svg',app);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>paintWheel(w,sc,null,'s')));
+}
+function actRow(){
+  return `<div class="act-row"><button class="btn ${S.view==='summary'?'ghost':''}" data-act="pdf">Mentés PDF-be</button><button class="btn ghost" data-act="print">Nyomtatás</button><button class="btn ghost" data-act="restart">Új életkerék</button></div>
+  <p class="small quiet" id="pdfMsg" role="status" aria-live="polite" style="margin-top:.7rem">A PDF tartalmazza a kereket, a kártyáidat és a következő lépéseidet.</p>`;
+}
+
+function pickCard(){
+  const used=new Set(S.cards.concat(S.cards2).filter(Boolean)),pool=[];
+  for(let i=1;i<=CONFIG.DECK_COUNT;i++) if(!used.has(i)) pool.push(i);
+  return pool[rnd(pool.length)];
+}
+
+function focusPanel(i){
+  const a=AREAS[i],d1=S.cards[i],d2=S.cards2[i];
+  return `<section class="fp" id="fp${i}" aria-labelledby="fh${i}">
+   <h3 id="fh${i}">${dotHTML(i)}${a.name}<span class="pill s">${S.scores[i]}/10</span></h3>
+   <div class="fp-grid">
+    <div class="fp-cards">
+     ${d1?`<figure class="fig"><button type="button" class="mini" data-act="zoom" data-i="${i}" aria-label="Az első kártya nagyítása"><img crossorigin="anonymous" src="${cardUrl(d1)}" alt="Az első kártyád: ${esc(a.name)}"></button><figcaption>Az első kártyád</figcaption></figure>`:''}
+     <figure class="fig"><div class="flip small ${d2?'flipped':''}" id="flip2_${i}"><button type="button" class="flip-btn" data-act="${d2?'zoom2':'reveal2'}" data-i="${i}" aria-label="${d2?'Kártya nagyítása':'Kártya húzása'}">
+       <span class="face back">${LOGO}</span><span class="face front">${d2?`<img crossorigin="anonymous" src="${cardUrl(d2)}" alt="A következő lépés kártyája: ${esc(a.name)}">`:''}</span></button></div>
+      <figcaption id="cap2_${i}">${d2?'A következő lépés kártyája':'Koppints a kártyára, ha kész vagy'}</figcaption></figure>
+    </div>
+    <div>
+     <h4>Segítő kérdések</h4>
+     <ul class="qs">${HELP[i].map(q=>`<li>${q}</li>`).join('')}</ul>
+     <div id="c2q_${i}" ${d2?'':'hidden'}><h4>Az új kártya kérdései</h4>
+      <ul class="qs">${LENSES[3].q.map(q=>`<li>${q}</li>`).join('')}</ul></div>
+    </div>
+   </div>
+   <label class="lab" for="n2_${i}">Jegyzeteid</label>
+   <textarea id="n2_${i}" data-field="note2" data-i="${i}">${esc(S.notes2[i])}</textarea>
+   <label class="lab" for="st_${i}">Az első apró lépés ezen a területen</label>
+   <input type="text" class="stepin" id="st_${i}" data-field="step" data-i="${i}" value="${esc(S.steps[i])}" maxlength="160">
+  </section>`;
+}
+function rFocus(){
+  if(!allScored()){go('rate');return;}
+  const idx=workIdx(); if(!idx.length){go('summary');return;}
+  app.innerHTML=`<div class="wrap">
+   <button class="link" data-act="nav" data-v="summary">← Összefoglaló</button>
+   <h2 tabindex="-1" data-focus>Amin dolgozni szeretnél</h2>
+   <p class="lead">Minden kiválasztott területhez kapsz segítő kérdéseket és egy új kártyát.</p>
+   <p>Olvasd el a kérdéseket, aztán húzz egy kártyát, és engedd, hogy megmutassa a következő lépést. A végén írd le az első apró lépést.</p>
+   ${idx.map(focusPanel).join('')}
+   ${actRow()}</div>`;
+}
+function reveal2(i){
+  if(S.cards2[i]) return;
+  S.cards2[i]=pickCard(); save();
+  const front=$('#flip2_'+i+' .face.front');
+  front.innerHTML=`<img crossorigin="anonymous" src="${cardUrl(S.cards2[i])}" alt="A következő lépés kártyája: ${esc(AREAS[i].name)}">`;
+  const b=$('#flip2_'+i+' .flip-btn'); b.dataset.act='zoom2'; b.setAttribute('aria-label','Kártya nagyítása');
+  const img=front.querySelector('img'); const show=()=>{const f=$('#flip2_'+i);if(f)f.classList.add('flipped');};
+  if(img.complete) show(); else {img.addEventListener('load',show,{once:true});img.addEventListener('error',show,{once:true});setTimeout(show,1500);}
+  setTimeout(()=>{const q=$('#c2q_'+i),c=$('#cap2_'+i);if(q)q.hidden=false;if(c)c.textContent='A következő lépés kártyája';},900);
+}
+
+/* ===== PDF / NYOMTATÁS ===== */
+const LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+const loadScript=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('nem tölt be: '+u));document.head.appendChild(s);});
+async function loadLibs(){
+  if(!window.html2canvas) await loadScript(LIBS[0]);
+  if(!(window.jspdf&&window.jspdf.jsPDF)) await loadScript(LIBS[1]);
+}
+function reportWheelURL(prev,blank){
+  let g='',lb='',defs='';
+  AREAS.forEach((a,i)=>{
+    const a1=i*30,a2=a1+30,upper=[0,1,2,9,10,11].includes(i),r=rOf(S.scores[i]);
+    if(blank){g+=`<path d="${secPath(a1,a2,R)}" fill="#fff" stroke="#8E7A90" stroke-width="1"/>`;}
+    else{
+    g+=`<path d="${secPath(a1,a2,R)}" fill="#F1ECF1" stroke="#fff" stroke-width="1.5"/>`;
+    g+=`<path d="${secPath(a1,a2,r)}" fill="${COLORS[i]}" fill-opacity="0.92" stroke="#fff" stroke-width="1.2"/>`;}
+    if(upper){const rl=R+14;defs+=`<path id="l${i}" d="M${P(rl,a1+1)}A${rl},${rl} 0 0 1 ${P(rl,a2-1)}"/>`;}
+    else{const rl=R+27;defs+=`<path id="l${i}" d="M${P(rl,a2-1)}A${rl},${rl} 0 0 0 ${P(rl,a1+1)}"/>`;}
+    lb+=`<text font-family="Lato,Arial,sans-serif" font-size="10.5" fill="#2A2A2A"><textPath xlink:href="#l${i}" startOffset="50%" text-anchor="middle">${esc(a.short)}</textPath></text>`;
+    if(prev&&prev[i]!=null){const rp=rOf(prev[i]);g+=`<path d="M${P(rp,a1+1.5)}A${rp},${rp} 0 0 1 ${P(rp,a2-1.5)}" fill="none" stroke="#4A2660" stroke-width="1.8" stroke-dasharray="3.5 3"/>`;}
+  });
+  let rings='';for(let s=1;s<=10;s++) rings+=`<circle cx="${CX}" cy="${CY}" r="${rOf(s)}" fill="none" stroke="#4A2660" stroke-opacity="${blank?'.45':'.2'}" stroke-width=".6"/>`;
+  if(blank) for(let s=2;s<=10;s+=2) rings+=`<text x="${CX+2.5}" y="${CY-rOf(s)+9}" font-family="Lato,Arial,sans-serif" font-size="8" fill="#4A2660">${s}</text>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 400" width="800" height="800"><defs>${defs}</defs>${g}${rings}<circle cx="200" cy="200" r="${R0}" fill="#fff" stroke="#2A2A2A" stroke-width="1.6"/><text x="200" y="204" font-family="Georgia,serif" font-style="italic" font-size="13" fill="#4A2660" text-anchor="middle">Életkerék</text>${lb}</svg>`;
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+function buildReport(){
+  const {prev,flat,i1,i2}=sumData(), sc=S.scores, idx=workIdx();
+  const hd=`<div class="rhd"><div class="rbrand"><svg width="30" height="30" viewBox="0 0 40 40" fill="none">${LOGO_PATHS}</svg><div>CARD COACHING<i>Kártyákkal másként</i></div></div><div class="rdate">${fmtDate(S.started)}</div></div>`;
+  const cimg=(n,al)=>n?`<img crossorigin="anonymous" src="${cardUrl(n)}" alt="${esc(al||'')}">`:'';
+  const rows=AREAS.map((a,i)=>`<tr><td>${dotHTML(i)}${a.name}</td><td class="sc">${sc[i]}/10 <span class="dl">${deltaTxt(i,prev)}</span></td><td>${S.work[i]===true?'Igen':(S.work[i]===false?'Nem':'')}</td><td>${S.cards[i]?cimg(S.cards[i]):''}</td></tr>`).join('');
+  const notes=AREAS.map((a,i)=>S.notes[i]?`<p class="rn"><b>${a.name}:</b> ${esc(S.notes[i])}</p>`:'').join('');
+  let h=`<div class="rpage">${hd}<h1>${S.name?esc(S.name)+' életkereke':'Az életkerekem'}</h1><p class="rsub">átfogó kép az életedről</p>
+   <img class="rwheel" src="${reportWheelURL(prev&&prev.scores)}" alt="">
+   ${prev?`<p class="rleg">A szaggatott vonal a legutóbbi kerekedet mutatja (${fmtDate(prev.ts)}).</p>`:''}
+   <p class="rins">${flat?'Minden területet ugyanarra a pontra tettél.':i1+'<br>'+i2}</p>
+   <table class="rtab"><thead><tr><td></td><td>Pontszám</td><td>Dolgoznál rajta?</td><td>Kártya</td></tr></thead><tbody>${rows}</tbody></table>
+   ${notes||S.general?`<div class="rgen">${S.general?`<p><b>Gondolatok a kerékhez</b><br>${esc(S.general)}</p>`:''}${notes}</div>`:''}</div>`;
+  idx.forEach(i=>{
+    const a=AREAS[i];
+    h+=`<div class="rpage">${hd}<h2>${dotHTML(i)}${a.name} <span class="rs">${sc[i]}/10</span></h2>
+     <div class="rfp"><div class="rcards"><figure>${S.cards[i]?cimg(S.cards[i]):'<div class="rph">nincs kártya</div>'}<figcaption>Az első kártyád</figcaption></figure>
+      <figure>${S.cards2[i]?cimg(S.cards2[i]):'<div class="rph">nincs kihúzva</div>'}<figcaption>A következő lépés kártyája</figcaption></figure></div>
+      <div class="rqs"><h3>Segítő kérdések</h3><ul class="rq">${HELP[i].map(q=>`<li>${q}</li>`).join('')}</ul>
+       <h3>Az új kártya kérdései</h3><ul class="rq">${LENSES[3].q.map(q=>`<li>${q}</li>`).join('')}</ul></div></div>
+     <h3>Jegyzeteid</h3><div class="rbox">${esc(S.notes2[i])}</div>
+     <h3>Az első apró lépés</h3><div class="rbox">${esc(S.steps[i])}</div></div>`;
+  });
+  h+=`<div class="rpage">${hd}<h1>Hogyan tovább?</h1><ul class="rnext">${NEXT.map(n=>`<li><b>${n[0]}.</b> ${n[1]}</li>`).join('')}</ul>
+   <div class="rsign"><p class="rscr">Köszönöm, hogy időt szántál magadra.</p><p>Ha nyitott vagy újabb kihívásokra, vagy segítségre van szükséged az önismereti utadon, szeretettel várlak egy egyéni beszélgetésre.</p><p class="rcon">Anita · cardcoaching.hu · info@cardcoaching.hu</p></div></div>`;
+  return h;
+}
+function buildBlankReport(){
+  const hd=`<div class="rhd"><div class="rbrand"><svg width="30" height="30" viewBox="0 0 40 40" fill="none">${LOGO_PATHS}</svg><div>CARD COACHING<i>Kártyákkal másként</i></div></div><div class="rdate">cardcoaching.hu</div></div>`;
+  const lines=n=>'<div class="rline"></div>'.repeat(n);
+  let h=`<div class="rpage">${hd}<h1>Életkerék</h1><p class="rsub">átfogó kép az életedről</p>
+   <p>Végignézed az életed tizenkét területét. Mindegyiknél pontozod magad 0 és 10 között, aztán kártyát húzol, és hagyod, hogy megszólítson. A végén a kereken látod, hol vagy otthon, és hol vár változás.</p>
+   <h3>Így használd</h3>
+   <ol class="rhow">
+    <li>Keverd meg a kártyáidat (például Dixit), és tedd le képpel lefelé.</li>
+    <li>Menj végig a területeken. Olvasd el a kérdéseket, és karikázd be a pontszámodat 0 és 10 között.</li>
+    <li>Húzz egy kártyát, és tedd az oldalon lévő kártyahelyre. Az első gondolat, érzés vagy emlék a jó.</li>
+    <li>Írd le, mit üzen neked a kártya, és mi lehet az első apró lépés.</li>
+    <li>A végén színezd ki a kereket a pontszámaid szerint, és olvasd el a „Hogyan tovább?” oldalt.</li>
+   </ol>
+   <p class="rsub" style="margin-top:18px">Nincs jó vagy rossz válasz. Pontozd magad őszintén, mintha egy barátodat pontoznád. Számolj 40–60 perccel, és nem kell egyben végigcsinálnod.</p>
+   <p class="rsub">Név: ______________________________ &nbsp;&nbsp; Dátum: ________________</p></div>`;
+  h+=`<div class="rpage">${hd}<h2>Az életkerekem</h2>
+   <p class="rsub">Színezd ki minden terület szeletét a pontszámod magasságáig (a középpont 0, a külső kör 10).</p>
+   <img class="rwheel" src="${reportWheelURL(null,true)}" alt="">
+   <table class="rtab"><thead><tr><td></td><td>Pontszám</td><td>Dolgoznál rajta?</td></tr></thead><tbody>${AREAS.map((a,i)=>`<tr><td>${dotHTML(i)}${a.name}</td><td>&nbsp;&nbsp;&nbsp;&nbsp;/ 10</td><td>igen &nbsp; nem</td></tr>`).join('')}</tbody></table></div>`;
+  AREAS.forEach((a,i)=>{
+    h+=`<div class="rpage">${hd}<h2>${dotHTML(i)}${a.name}</h2>
+     <div class="rscale">Pontszámom: ${Array.from({length:11},(_,n)=>`<span>${n}</span>`).join('')}</div>
+     <div class="rfp"><div class="rslot"><span>Ide tedd a kártyádat</span></div>
+      <div class="rqs"><h3>Kérdések</h3><ul class="rq">${a.q.map(q=>`<li>${q}</li>`).join('')}</ul>
+       <h3>Mit üzen neked a kártya?</h3>${lines(6)}</div></div>
+     <h3>Az első apró lépés ezen a területen</h3>${lines(3)}
+     <h3>Dolgozni szeretnék rajta?&nbsp;&nbsp; igen &nbsp; nem</h3></div>`;
+  });
+  h+=`<div class="rpage">${hd}<h1>Hogyan tovább?</h1><ul class="rnext">${NEXT.map(n=>`<li><b>${n[0]}.</b> ${n[1]}</li>`).join('')}</ul>
+   <div class="rsign"><p class="rscr">Köszönöm, hogy időt szántál magadra.</p><p>Ha nyitott vagy újabb kihívásokra, vagy segítségre van szükséged az önismereti utadon, szeretettel várlak egy egyéni beszélgetésre.</p><p class="rcon">Anita · cardcoaching.hu · info@cardcoaching.hu</p></div></div>`;
+  return h;
+}
+function mountReport(blank){
+  let rep=$('#report'); if(!rep){rep=document.createElement('div');rep.id='report';document.body.appendChild(rep);}
+  rep.innerHTML=blank?buildBlankReport():buildReport(); return rep;
+}
+const imgsReady=(root,ms)=>new Promise(ok=>{
+  const imgs=[...root.querySelectorAll('img')].filter(i=>!i.complete);
+  if(!imgs.length) return ok();
+  let n=imgs.length; const done=()=>{if(--n<=0)ok();};
+  imgs.forEach(i=>{i.addEventListener('load',done,{once:true});i.addEventListener('error',done,{once:true});});
+  setTimeout(ok,ms||8000);
+});
+function setMsg(t){const m=$('#pdfMsg');if(m)m.textContent=t;}
+async function savePdf(btn,blank){
+  const label=btn.textContent; btn.disabled=true; btn.textContent='PDF készül…'; setMsg('');
+  const busy=$('#busy'); let rep=null;
+  try{
+    await loadLibs();
+    rep=mountReport(blank); await imgsReady(rep);
+    busy.hidden=false; window.scrollTo(0,0);
+    rep.style.cssText='display:block;position:absolute;left:0;top:0;z-index:150;width:794px';
+    await new Promise(r=>setTimeout(r,60));
+    const {jsPDF}=window.jspdf, pdf=new jsPDF({unit:'pt',format:'a4',compress:true});
+    const PW=pdf.internal.pageSize.getWidth(), PH=pdf.internal.pageSize.getHeight();
+    let first=true;
+    for(const pg of rep.querySelectorAll('.rpage')){
+      const cv=await window.html2canvas(pg,{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:900});
+      const per=Math.floor(cv.width*PH/PW); let y=0;
+      if(cv.height>per&&cv.height<=per*1.3){ /* kicsit hosszabb: egy oldalra illesztjük */
+        if(!first) pdf.addPage(); first=false;
+        const k=PH/(cv.height*PW/cv.width), w=PW*k;
+        pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',(PW-w)/2,0,w,PH); continue;
+      }
+      while(y<cv.height-6){
+        const h=Math.min(per,cv.height-y), sl=document.createElement('canvas'); sl.width=cv.width; sl.height=h;
+        const cx=sl.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,sl.width,h); cx.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+        if(!first) pdf.addPage(); first=false;
+        pdf.addImage(sl.toDataURL('image/jpeg',0.92),'JPEG',0,0,PW,h*PW/cv.width);
+        y+=h;
+      }
+    }
+    const d=new Date(S.started), pad=n=>String(n).padStart(2,'0');
+    pdf.save(blank?'eletkerek-ures.pdf':'eletkerek-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.pdf');
+    setMsg(blank?'Kész, az üres PDF letöltődött. Nyomtasd ki A4-es lapra, 100%-os mérettel.':'Kész, a PDF letöltődött.');
+  }catch(e){
+    setMsg('A PDF most nem készült el. Próbáld a Nyomtatás gombbal, és a nyomtatási ablakban válaszd a PDF-be mentést.');
+  }finally{
+    if(rep){rep.style.cssText='';}
+    busy.hidden=true; btn.disabled=false; btn.textContent=label;
+  }
+}
+async function printReport(){
+  const rep=mountReport(); await imgsReady(rep,5000); window.print();
+}
+
+/* ===== ESEMÉNYEK ===== */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]'); if(!el) return;
+  const act=el.dataset.act,i=+el.dataset.i;
+  switch(act){
+    case 'start': S.cur=0; go('rate'); break;
+    case 'restart': if(el.dataset.sure==='1'){histUpsert();const nm=S.name;S=blank();S.name=nm;save();go('intro');}
+      else{el.dataset.sure='1';el.textContent='Biztos? A mostani válaszaid törlődnek';setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.textContent='Új életkerék';}},4000);} break;
+    case 'nav': if(el.dataset.v==='rate'&&!allScored()){go('rate');break;} go(el.dataset.v); break;
+    case 'score': {const n=+el.dataset.n;S.scores[S.cur]=n;save();
+      document.querySelectorAll('.scores button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));
+      $('#nextBtn').disabled=false;paintWheel(app,S.scores,S.cur);renderSteps();break;}
+    case 'prev': if(S.cur>0){S.cur--;save();paintWheel(app,S.scores,S.cur);ratePanel();$('#ratePanel h2').focus({preventScroll:true});} break;
+    case 'next': if(S.cur<11){S.cur++;save();paintWheel(app,S.scores,S.cur);ratePanel();$('#ratePanel h2').focus({preventScroll:true});}else go('cards'); break;
+    case 'goto': S.cur=i;save();paintWheel(app,S.scores,S.cur);ratePanel(); break;
+    case 'open': S.cur=i; go('draw'); break;
+    case 'reveal': reveal(); break;
+    case 'lens': S.lens[S.cur]=+el.dataset.n;save();lens(); break;
+    case 'work': {const v=el.dataset.v==='1';S.work[i]=S.work[i]===v?null:v;save();
+      const row=el.closest('.row');row.querySelectorAll('.yn button').forEach(b=>b.setAttribute('aria-pressed',String(S.work[i]!==null&&(b.dataset.v==='1')===S.work[i])));
+      const cta=$('#toFocus'),no=$('#noWork');if(cta)cta.hidden=!anyWork();if(no)no.hidden=anyWork();renderSteps();break;}
+    case 'tofocus': go('focus'); break;
+    case 'reveal2': reveal2(i); break;
+    case 'zoom2': {const n=S.cards2[i];if(n){$('#lbImg').src=cardUrl(n);$('#lb').hidden=false;$('#lbX').focus();}break;}
+    case 'pdf': savePdf(el); break;
+    case 'pdfblank': savePdf(el,true); break;
+    case 'zoom': {const n=S.cards[isNaN(i)?S.cur:i];if(n){$('#lbImg').src=cardUrl(n);$('#lb').hidden=false;$('#lbX').focus();}break;}
+    case 'print': printReport(); break;
+  }
+});
+document.addEventListener('input',e=>{
+  const f=e.target.dataset&&e.target.dataset.field; if(!f) return;
+  const v=e.target.value;
+  if(f==='name') S.name=v; else if(f==='note') S.notes[S.cur]=v; else if(f==='note2') S.notes2[+e.target.dataset.i]=v; else if(f==='general') S.general=v; else if(f==='step') S.steps[+e.target.dataset.i]=v;
+  save();
+});
+function closeLb(){$('#lb').hidden=true;$('#lbImg').removeAttribute('src');}
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb'||e.target.id==='lbX')closeLb();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lb').hidden)closeLb();});
+
+/* ===== BELÉPŐ KÓD ===== */
+function gateOk(){
+  if(!CONFIG.ACCESS_CODES.length) return true;
+  try{return localStorage.getItem(CONFIG.ACCESS)==='ok';}catch(e){return false;}
+}
+function tryGate(){
+  const v=$('#gateInput').value.trim().toLowerCase();
+  if(CONFIG.ACCESS_CODES.some(c=>c.toLowerCase()===v)){
+    try{localStorage.setItem(CONFIG.ACCESS,'ok');}catch(x){}
+    $('#gate').hidden=true; start();
+  } else $('#gateErr').textContent='Ez a kód nem jó. Nézd meg a vásárlás utáni e-mailt, és próbáld újra.';
+}
+$('#gateBtn').addEventListener('click',tryGate);
+$('#gateInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryGate();}});
+function start(){load();render();}
+if(gateOk()) start(); else {$('#gate').hidden=false;$('#gateInput').focus();}
+})();
+</script>
+</body>
+</html>
