@@ -265,6 +265,8 @@ textarea:focus,.rowstep input:focus{outline:none;border-color:var(--plum)}
 .choice p{margin:0;font-size:.95rem}
 .choice .btn{margin-top:auto;align-self:flex-start}
 .rhow{padding-left:20px;margin:6px 0 0}.rhow li{margin-bottom:8px}
+.rd{margin:0 0 12px}
+.adesc{margin:.2rem 0 1rem;max-width:62ch}
 .rscale{display:flex;align-items:center;gap:8px;margin-bottom:18px}
 .rscale span{width:30px;height:30px;border:1.5px solid #8E7A90;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
 .rslot{width:302px;height:454px;border:2px dashed #8E7A90;border-radius:12px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;color:#999;font-size:12px;flex:none;box-sizing:border-box}
@@ -336,34 +338,34 @@ const CONFIG = {
 
 /* ===== TARTALOM (a PDF-ből) ===== */
 const AREAS = [
- {name:'Életmód', short:'Életmód', q:['Hogyan érzed magad a mindennapjaidban?','Mi az, ami energiát ad, és mi az, ami inkább kimerít?','Van-e olyan szokásod, amin változtatni szeretnél?']},
- {name:'Pénzügyek', short:'Pénzügyek', q:['Mennyire érzed biztonságban magad pénzügyi szempontból?','Mi az, amit jól csinálsz, és mi az, amin fejlesztenél?','Milyen új lehetőségeket látsz a pénzügyeidben?']},
- {name:'Egészség & sport', short:'Egészség', q:['Hogyan gondoskodsz jelenleg a testedről?','Van-e mozgásforma vagy életmódbeli változtatás, ami hiányzik?','Mi lenne az első apró lépés az egészséged javítására?']},
- {name:'Önfejlesztés', short:'Önfejlesztés', q:['Miben szeretnél fejlődni a közeljövőben?','Mik azok a készségek, amelyeket szívesen elsajátítanál?','Hogyan tudsz több időt adni magadnak a tanulásra?']},
- {name:'Karrier', short:'Karrier', q:['Mennyire vagy elégedett a munkáddal vagy a jelenlegi szerepeddel?','Van-e olyan terület, ahol kihívásra vágysz?','Hogyan tudnád közelebb vinni a karrieredet az álmaidhoz?']},
- {name:'Barátságok', short:'Barátságok', q:['Mennyire érzed támogató közegnek a baráti kapcsolataidat?','Van-e kapcsolat, amit szeretnél megerősíteni?','Milyen baráti élmények hiányoznak most az életedből?']},
- {name:'Család', short:'Család', q:['Hogyan jellemeznéd a családi kapcsolataidat?','Mi az, amit szívesen megosztanál többet a családoddal?','Milyen új szokást vezetnél be a családi életben?']},
- {name:'Szerelmi kapcsolat', short:'Szerelem', q:['Milyen a jelenlegi szerelmi kapcsolatod vagy a párkapcsolathoz való viszonyod?','Mi az, ami most a leginkább tápláló ebben a kapcsolatban?','Mi az, amin szívesen változtatnál?']},
- {name:'Spiritualitás', short:'Spiritualitás', q:['Hogyan kapcsolódsz önmagadhoz és a belső világodhoz?','Van-e olyan gyakorlatod (pl. meditáció, ima, természetben töltött idő), ami segít?','Mi segítene abban, hogy közelebb kerülj a belső békéhez?']},
- {name:'Hobbi', short:'Hobbi', q:['Mennyire adsz teret a hobbijaidnak és örömteli tevékenységeidnek?','Van-e olyan elfoglaltság, amire régóta vágysz, de nem kezdtél bele?','Mit teszel azért, hogy a kreativitásod kibontakozzon?']},
- {name:'Személyes növekedés', short:'Növekedés', q:['Milyen belső változásokat tapasztalsz mostanában?','Hol szeretnéd magad egy év múlva látni?','Mi az a felismerés, amit most azonnal beépítenél a mindennapjaidba?']},
- {name:'Tervezés', short:'Tervezés', q:['Hogyan tervezed a napjaidat, heteidet, éveidet?','Mi az, ami jól működik a tervezésben, és mi az, ami nem?','Hogyan tudnál tudatosabban közelíteni a céljaidhoz?']}
+ {name:"Életmód", short:"Életmód", d:"A mindennapi ritmusod, szokásaid és életviteled mennyire támogatják a jóllétedet? Gondolj arra, hogyan telnek a napjaid, mennyi energiád van, jut-e időd a feltöltődésre, és mennyire érzed kiegyensúlyozottnak a mindennapjaidat.", q:["Hogyan érzed magad a mindennapjaidban?", "Mennyire töltenek fel vagy merítenek ki a napi tevékenységeid?", "Mennyire támogatják a szokásaid azt, hogy jól érezd magad a bőrödben?"]},
+ {name:"Pénzügyek", short:"Pénzügyek", d:"A pénzügyi helyzeted nemcsak a bevételeidről és kiadásaidról szól, hanem arról is, mennyire érzed magad biztonságban, mennyire tudsz tudatosan gazdálkodni, és milyen lehetőségeket látsz az anyagi helyzeted javítására.", q:["Mennyire érzed biztonságban magad pénzügyi szempontból?", "Mennyire vagy elégedett azzal, ahogyan a pénzügyeidet kezeled?", "Mennyire látod biztosítottnak a lehetőséget arra, hogy anyagi céljaidat megvalósítsd?"]},
+ {name:"Egészség & sport", short:"Egészség", d:"Mennyire figyelsz a testi egészségedre és a fizikai jóllétedre? Gondolj a mozgásra, a pihenésre, a táplálkozásra és arra, mennyire érzed magad energikusnak, fittnek és egészségesnek a mindennapokban.", q:["Hogyan gondoskodsz jelenleg a testedről?", "Mennyire vagy elégedett a mozgással és a fizikai aktivitással az életedben?", "Mi az, amivel még többet tehetnél az egészségedért és a jó közérzetedért?"]},
+ {name:"Önfejlesztés", short:"Önfejlesztés", d:"Mennyire fordítasz figyelmet a személyes fejlődésedre és a tanulásra? Gondolj arra, mennyire vagy nyitott az új ismeretekre, készségek elsajátítására, önmagad jobb megismerésére, és mennyire teszel azért, hogy folyamatosan fejlődj.", q:["Mennyire érzed úgy, hogy fejlődsz és tanulsz az életedben?", "Milyen új ismereteket vagy készségeket szeretnél elsajátítani?", "Mennyire szánsz időt és energiát a saját fejlődésedre?"]},
+ {name:"Karrier", short:"Karrier", d:"Mennyire érzed jól magad a szakmai életedben, és mennyire vagy elégedett azzal, amerre haladsz? Gondolj a munkádra, a szakmai kihívásokra, a fejlődési lehetőségekre, az elismerésre és arra, mennyire találod meg benne azt, ami számodra fontos és értékes.", q:["Mennyire vagy elégedett a munkáddal vagy a jelenlegi szakmai szerepeddel?", "Mennyire érzed, hogy van lehetőséged fejlődni és új kihívásokat vállalni?", "Mennyire visz közelebb a jelenlegi munkád ahhoz a szakmai élethez, amire vágysz?"]},
+ {name:"Barátságok", short:"Barátságok", d:"Mennyire érzed értékesnek és támogatónak a baráti kapcsolataidat? Gondolj arra, mennyi időt töltötök együtt, mennyire számíthatsz a barátaidra, mennyire tudsz önmagad lenni mellettük, és mennyi örömet hoznak ezek a kapcsolatok az életedbe.", q:["Mennyire érzed támogató közegnek a baráti kapcsolataidat?", "Mennyire vagy elégedett azzal, hogy mennyi időt és figyelmet fordítasz a barátaidra?", "Hiányzik-e valamilyen baráti kapcsolat vagy közös élmény az életedből?"]},
+ {name:"Család", short:"Család", d:"Mennyire érzed szeretetteljesnek, támogatónak és kiegyensúlyozottnak a családi kapcsolataidat?", q:["Hogyan jellemeznéd a családi kapcsolataidat?", "Mi az, amit szívesen megosztanál többet a családoddal?", "Milyen új szokást vezetnél be a családi életbe?"]},
+ {name:"Szerelmi kapcsolat", short:"Szerelem", d:"Mennyire vagy elégedett a szerelmi életeddel és az intimitással az életedben? Gondolj arra, hogyan érzed magad a jelenlegi párkapcsolatodban, mennyire tudtok kapcsolódni egymáshoz, mennyi szeretetet, figyelmet és támogatást adtok egymásnak. Ha jelenleg nincs párkapcsolatod, gondolj arra, hogyan érzed magad ezzel, és mennyire vagy nyitott a szerelemre.", q:["Hogyan érzed magad a jelenlegi szerelmi kapcsolatodban, vagy a párkapcsolat nélküli élethelyzetedben?", "Mennyire éled meg a szeretetet, az intimitást és az érzelmi közelséget?", "Mi az, amin szívesen változtatnál vagy amit szeretnél megélni a szerelmi életedben?"]},
+ {name:"Spiritualitás", short:"Spiritualitás", d:"Mennyire vagy kapcsolatban a belső világoddal, és mennyire találsz békét, harmóniát és mélyebb értelmet az életedben? Gondolj arra, mennyire tudsz elcsendesedni, figyelni önmagadra, kapcsolódni a számodra fontos értékekhez, és megtalálni azt, ami túlmutat a mindennapok rohanásán.", q:["Mennyire érzed, hogy kapcsolódsz önmagadhoz és a belső világodhoz?", "Van-e olyan gyakorlatod (például meditáció, ima vagy természetben töltött idő), ami segít a feltöltődésben és az elcsendesedésben?", "Mi segítene abban, hogy több belső békét és harmóniát találj az életedben?"]},
+ {name:"Hobbi", short:"Hobbi", d:"Mennyire van jelen az öröm, a játékosság és az önfeledt kikapcsolódás az életedben? Gondolj azokra a tevékenységekre, amelyeket nem kötelességből, hanem pusztán azért végzel, mert feltöltenek, örömet okoznak vagy lehetőséget adnak az alkotásra és az önkifejezésre.", q:["Mennyire adsz teret a hobbijaidnak és az örömteli tevékenységeknek?", "Van-e olyan elfoglaltság, amit régóta szeretnél kipróbálni, de még nem vágtál bele?", "Mennyire tudod megélni a kreativitásodat és az alkotás örömét a mindennapokban?"]},
+ {name:"Személyes növekedés", short:"Növekedés", d:"Mennyire érzed, hogy változol, érlelődsz és egyre közelebb kerülsz önmagadhoz? Gondolj arra, mennyire ismered fel a saját működésedet, mennyire tanulsz a tapasztalataidból, hogyan változik a gondolkodásod, és mennyire tudatosan alakítod azt az embert, akivé válni szeretnél.", q:["Milyen belső változásokat és felismeréseket tapasztalsz mostanában?", "Mennyire érzed, hogy abba az irányba haladsz, amilyen emberré válni szeretnél?", "Mi az a felismerés vagy változtatás, amit már most be tudnál építeni a mindennapjaidba?"]},
+ {name:"Tervezés", short:"Tervezés", d:"Mennyire tudatosan alakítod és szervezed az idődet, a feladataidat és a jövődet? Gondolj arra, mennyire vannak világos céljaid, hogyan osztod be az idődet, mennyire tudsz a fontos dolgokra koncentrálni, és mennyire sikerül egyensúlyt teremtened a tervek és a spontaneitás között.", q:["Mennyire tudatosan tervezed és szervezed a napjaidat, heteidet?", "Mennyire vagy elégedett azzal, ahogyan haladsz a kitűzött céljaid felé?", "Mi segítene abban, hogy tudatosabban és következetesebben valósítsd meg a terveidet?"]},
 ];
 const COLORS=['#C78FA9','#D9A38B','#D7BE7D','#A9C48A','#7FBFA3','#78B7BA','#7FA6CF','#9A97D1','#B592CF','#CF8FC0','#D98C98','#C29A7A'];
 const LENSES = [
- {t:'Érzelmek és testérzetek', q:['Mit érzel, amikor ránézel a kártyára – és mit üzen ez az érzés a helyzeteddel kapcsolatban?','Hol érzed a testedben a kártya üzenetét? (pl. szív, gyomor, fej – mit jelenthet ez számodra?)']},
- {t:'Múlt – jelen – jövő', q:['Mire emlékeztetett a kártya a múltadból? Van-e egy emlék, ami eszedbe jut róla?','Hogyan tükrözi a kártya a jelenlegi helyzetedet?','Ha a kártya a jövődről szólna, mit mutatna meg?']},
- {t:'Archetípusok és szerepek', q:['Ha a kártya egy szereplő lenne a történetedben, ki lenne ő? Milyen üzenetet hozna?','Mit mutat meg a kártya abból, hogy most milyen szerepben vagy az életedben?','Milyen másik szerepbe hív, amit még nem próbáltál ki?']},
- {t:'Cselekvés és döntés', q:['Mit mond a kártya: mi az, amit ideje elengedni?','Miben hív változtatásra vagy bátor lépésre?','Ha a kártya egy tanácsot adna, mi lenne az?']},
- {t:'Erőforrás és lehetőség', q:['Milyen erőforrást vagy belső képességet jelez a kártya, amit most érdemes mozgósítanod?','Mit mutat meg abból, hogy van benned több, mint amit eddig láttál?','Hogyan támogatná ez a szimbólum abban, hogy előrelépj?']}
+ {t:"Érzelmek és testérzetek", q:["Mit érzel, amikor ránézel a kártyára? Mit üzenhet ez az érzés a jelenlegi helyzetedről?", "Hol érzed a testedben a kártya hatását (például a szívedben, a gyomrodban vagy a fejedben)?", "Ha ez a testérzet üzenni tudna neked, mit mondana?"]},
+ {t:"Múlt – jelen – jövő", q:["Mire emlékeztet a kártya a múltadból? Milyen emlék jut róla eszedbe?", "Hogyan tükrözi a kártya a jelenlegi helyzetedet?", "Ha a kártya a jövődről mesélne, mit mutatna meg?"]},
+ {t:"Archetípusok és szerepek", q:["Ha a kártya egy szereplő lenne a történetedben, ki lenne ő, és milyen üzenetet hozna?", "Mit mutat meg a kártya arról, milyen szerepben vagy most az életedben?", "Milyen új szerep vagy minőség kipróbálására hív?"]},
+ {t:"Cselekvés és döntés", q:["Mit üzen a kártya: mit lenne ideje elengedned?", "Milyen változtatásra vagy bátor lépésre ösztönöz?", "Ha egyetlen tanácsot adna neked, mi lenne az?"]},
+ {t:"Erőforrás és lehetőség", q:["Milyen belső erőforrásra vagy képességre hívja fel a figyelmedet a kártya?", "Mit mutat meg abból, milyen lehetőségek rejlenek még benned?", "Hogyan segíthet ez a felismerés abban, hogy előrelépj?"]},
 ];
 const NEXT = [
- ['Cselekvési terv','Válassz ki egy-három területet, ahol dolgoznál, és írj mindegyikhez egy konkrét, megvalósítható lépést.'],
- ['Rendszeres visszatekintés','Töltsd ki újra havonta, negyedévente vagy évente. A kerekeden látni fogod, merre mozdultál.'],
- ['Rugalmasság','Ha valami nem működik, ne félj változtatni. A hosszú távú fejlődéshez ez kulcsfontosságú.'],
- ['Támogató kör','Keress olyan embereket, akik segítenek a céljaid elérésében: barátot, családtagot vagy mentorálócsoportot.'],
- ['Tudatos jelenlét','Szánj időt a megállásra és az önreflexióra. Ez segít megtartani az önfókuszt és csökkenti a stresszt.'],
- ['Tanulás','Nyiss új készségek felé: kurzus, könyv vagy gyakorlat. A tanulás serkenti az agyat, és új perspektívákat ad.']
+ ["Válassz fókuszt!","Válassz ki egy-három területet, amellyel most szívesen foglalkoznál. Nem kell mindent egyszerre megváltoztatnod."],
+ ["Tegyél egy apró lépést!","Mindegyik kiválasztott területhez fogalmazz meg egy konkrét, megvalósítható lépést, amit akár már holnap megtehetsz."],
+ ["Térj vissza hozzá!","Nézz rá újra az életkerekedre havonta, negyedévente vagy évente. Figyeld meg, mi változott, miben fejlődtél, és hol van még dolgod."],
+ ["Légy rugalmas!","Az élet folyamatosan változik, és vele együtt a prioritásaid is. Engedd meg magadnak, hogy újragondold a céljaidat."],
+ ["Keress támogatást!","Oszd meg a gondolataidat valakivel, akiben megbízol, vagy kérj segítséget, ha úgy érzed, egyedül nehéz továbblépni."],
+ ["Ne feledkezz meg magadról!","A fejlődés mellett adj időt a pihenésre, az örömre és azokra a dolgokra is, amelyek feltöltenek."],
 ];
 
 /* ===== KERÉK GEOMETRIA ===== */
@@ -452,25 +454,27 @@ function rIntro(){
   app.innerHTML=`<div class="wrap"><div class="intro">
    <div>
     <h1 tabindex="-1" data-focus>Életkerék</h1>
-    <p class="lead">átfogó kép az életedről</p>
-    <p>Végignézed az életed tizenkét területét. Mindegyiknél pontozod magad 0 és 10 között, aztán húzol egy kártyát, és hagyod, hogy megszólítson. A végén egy kereken látod, hol vagy otthon, és hol vár változás.</p>
+    <p class="lead">Átfogó kép az életedről</p>
+    <p>Állj meg egy pillanatra, és nézz rá az életed tizenkét fontos területére. Mindegyiknél pontozd, mennyire vagy elégedett azzal, ahol most tartasz. Ezután húzz egy kártyát, és hagyd, hogy megszólítson.</p>
+    <p>A végén egyetlen kerékben láthatod, hogyan érzed magad az egyes területeken, mi az, ami jól működik, és mi az, ami talán több figyelmet kér.</p>
     <ul class="facts">
-      <li>Online számolj 40–60 perccel. Nem kell egyben végigcsinálnod, a haladásod ezen az eszközön elmentődik.</li>
-      <li>Nincs jó vagy rossz válasz. Pontozd magad őszintén, mintha egy barátodat pontoznád.</li>
-      <li>Amit online beírsz, csak ebben a böngészőben marad. Sehová nem küldjük el. A végén mentsd PDF-be, így megmarad.</li>
+      <li>Szánj rá 40–60 percet. Nem kell egyben végigcsinálnod, a haladásod ezen az eszközön automatikusan elmentődik.</li>
+      <li>Nincs jó vagy rossz válasz. Pontozd magad őszintén, úgy, ahogyan egy jó barátoddal beszélgetnél.</li>
+      <li>A válaszaid biztonságban vannak. Amit online beírsz, csak ebben a böngészőben tárolódik, sehová nem küldjük el. A végén mentsd PDF-be az eredményt, hogy később is visszanézhesd.</li>
     </ul>
-    <h2 class="choose">Hogyan szeretnéd csinálni?</h2>
+    <h2 class="choose">Hogyan szeretnéd elkészíteni az életkerekedet?</h2>
     <div class="choices">
      <section class="choice">
       <h3>Online töltöm ki</h3>
-      <p>Pontozod a területeket, a pakliból kártyát húzol, a végén kapsz egy kész kereket PDF-ben.</p>
-      <label class="field"><span>Hogy hívnak? (nem kötelező, az összefoglalón jelenik meg)</span>
+      <p>Végigvezetlek a tizenkét területen. Pontozol, húzol a pakliból, és a végén elkészül a saját életkereked PDF-ben.</p>
+      <label class="field"><span>Hogy hívnak? (Nem kötelező – a neved az összefoglalón jelenik meg.)</span>
        <input type="text" id="nameIn" data-field="name" value="${esc(S.name)}" autocomplete="given-name" maxlength="60"></label>
-      <button class="btn" data-act="start">Kezdjük</button>
+      <button class="btn" data-act="start">Kezdjük!</button>
      </section>
      <section class="choice">
       <h3>Üresen letöltöm</h3>
-      <p>Kinyomtatható PDF: tizenkét terület kérdésekkel, és mindegyiknél egy hely a kártyának. Ráteszed a saját kártyádat (például Dixitet), és kézzel töltöd ki.</p>
+      <p>Inkább papíron dolgoznál? Töltsd le a nyomtatható PDF-et, amely mind a tizenkét terület kérdéseit tartalmazza, és helyet hagy a kártyáidnak is.</p>
+      <p>Használhatod a saját kártyapaklidat (például Dixitet), és kézzel töltheted ki az életkerekedet.</p>
       <button class="btn ghost" data-act="pdfblank">Üres PDF letöltése</button>
      </section>
     </div>
@@ -493,8 +497,9 @@ function ratePanel(){
   $('#ratePanel').innerHTML=`
    <p class="count">${k+1} / 12</p>
    <h2 tabindex="-1" data-focus>${a.name}</h2>
+   <p class="adesc">${a.d}</p>
    <ul class="qs">${a.q.map(q=>`<li>${q}</li>`).join('')}</ul>
-   <fieldset class="score"><legend>Értékeld magad 0 és 10 között, ahol a 10 a legjobb. Légy őszinte: képzeld el, hogy egy barátodat pontozod.</legend>
+   <fieldset class="score"><legend>Értékeld magad 0 és 10 között, ahol a 10 a legjobb. Légy őszinte: képzeld el, hogy egy jó barátodat értékeled.</legend>
     <div class="scores">${[...Array(11).keys()].map(n=>`<button type="button" data-act="score" data-n="${n}" aria-pressed="${sc===n}" aria-label="${n} pont">${n}</button>`).join('')}</div></fieldset>
    <div class="nav"><button class="btn ghost" data-act="prev" ${k===0?'disabled':''}>Vissza</button>
    <button class="btn" data-act="next" id="nextBtn" ${sc==null?'disabled':''}>${k===11?'Tovább a kártyákhoz':'Következő terület'}</button></div>`;
@@ -509,8 +514,9 @@ function rCards(){
   const low=lowest3(), n=S.cards.filter(Boolean).length;
   app.innerHTML=`<div class="wrap">
    <h2 tabindex="-1" data-focus>Kártyák</h2>
-   <p class="lead">Minden területhez húzhatsz egy kártyát, hogy új szögből lásd.</p>
-   <p>Kezdhetsz bárhol. Ahol most alacsonyabb a pontszámod, ott különösen érdemes, de a sorrend a tiéd. Egy kártyát egyszer húzhatsz területenként.</p>
+   <p class="lead">Minden területhez húzhatsz egy kártyát, hogy új nézőpontból tekints rá.</p>
+   <p>Kezdheted bármelyik területtel. Érdemes azokkal kezdened, ahol alacsonyabb pontszámot adtál magadnak, hiszen ezek talán több figyelmet kérnek most tőled. De nincs kötelező sorrend: hallgass a megérzésedre, és haladj úgy, ahogy neked jólesik.</p>
+   <p>Egy területhez egyszer húzhatsz kártyát. Olvasd el, gondolkodj el rajta, és hagyd, hogy megszólítson.</p>
    <div class="tiles">${AREAS.map((a,i)=>{const d=S.cards[i],sg=low.includes(i)&&!d;
      return `<button class="tile ${d?'done':''} ${sg?'suggest':''}" data-act="open" data-i="${i}">
       <span class="tile-head"><span class="tile-name"><i class="dot" style="background:${COLORS[i]}"></i>${a.name}</span></span>
@@ -536,7 +542,7 @@ function rDraw(){
     </div>
     <div class="reflect ${d?'show':''}" id="reflect" ${d?'':'hidden'}>
       <h3>Hagyd, hogy megszólítson</h3>
-      <p>Ne elemezd túl. Az első gondolat, érzés vagy emlék a jó.</p>
+      <p>Ne elemezd túl! Figyeld meg az első gondolatodat, érzésedet vagy emlékedet. Nincs jó vagy rossz értelmezés – az számít, amit számodra jelent a kártya.</p>
       <div class="chips" id="chips"></div>
       <ul class="qs" id="lensQs"></ul>
       <label class="lab" for="note">Jegyzeteid ehhez a területhez</label>
@@ -562,18 +568,18 @@ function reveal(){
 }
 
 const HELP=[
- ['Milyen lenne egy átlagos napod, ha eggyel jobban esne? Mi változna benne?','Mi az az egy szokás, ami a legtöbb energiát viszi, és mit tehetnél helyette?','Mit tudsz ma vagy ezen a héten kipróbálni belőle?'],
- ['Mi adna most a legtöbb biztonságérzetet: egy szám, egy tartalék, egy döntés?','Mit halogattál eddig a pénzügyeidben, és mi kellene ahhoz, hogy megtedd?','Ki vagy mi segíthet abban, hogy tisztábban láss (szakember, könyv, táblázat)?'],
- ['Milyen mozgás vagy szokás esne jól a testednek, és nem teher?','Mi állított meg eddig, és hogyan lehetne kisebbre venni a lépést?','Mikor és hol fér bele ez a héten?'],
- ['Mit szeretnél három hónap múlva tudni vagy csinálni, amit most nem?','Mennyi időt tudsz hetente valóban erre szánni, és mikor?','Ki taníthat, vagy kivel tanulhatnál együtt?'],
- ['Mi kellene ahhoz, hogy a munkád eggyel közelebb kerüljön ahhoz, amit szeretnél?','Mit tehetnél meg már most (beszélgetés, jelentkezés, tanulás), de eddig nem tetted?','Kitől kérhetnél visszajelzést vagy támogatást?'],
- ['Kivel szeretnél több időt tölteni, és mi lenne egy kis lépés felé?','Mit adnál, és mit szeretnél kapni a barátságaidban?','Kinek írnál ma egy üzenetet?'],
- ['Mit csinálnál másképp a családi életedben, ha rajtad múlna?','Milyen kis szokás vagy rituálé hozna közelebb benneteket?','Mit kérnél a családodtól, amit eddig nem mondtál ki?'],
- ['Mire van most szükséged ebben a kapcsolatban, vagy a párkapcsolattal kapcsolatban?','Mi az, ami a te kezedben van, és mit tehetsz érte?','Mit mondanál ki nyíltan, ha biztonságban éreznéd magad?'],
- ['Mikor kapcsolódtál utoljára igazán önmagadhoz? Mi segített?','Milyen kis gyakorlatot építenél be a napjaidba?','Mi viszi el most a csendet, és mit tudsz kikapcsolni?'],
- ['Mit csináltál utoljára úgy, hogy elfelejtetted az időt?','Mi állít meg abban, hogy időt adj rá, és hogyan kezdhetnéd kicsiben?','Mikor lesz az első alkalom? Írd be a naptáradba.'],
- ['Melyik belső változásodra vagy a legbüszkébb az elmúlt időszakból?','Milyen minta ismétlődik, amin szeretnél változtatni?','Mi lenne az első jele annak, hogy változtál?'],
- ['Mi most a legfontosabb célod, és mi a következő konkrét lépése?','Mi működött eddig a tervezésben, és mit vinnél tovább?','Mikor nézed át újra a tervet? Jelölj ki egy időpontot.']
+ ["Milyen lenne egy átlagos napod, ha jobban éreznéd magad benne? Mi változna?", "Mi az az egy szokás, ami most leginkább elveszi az energiádat, és mivel helyettesíthetnéd?", "Mi az az apró változtatás, amit már ma vagy ezen a héten kipróbálhatnál?"],
+ ["Mi adna most a legtöbb pénzügyi biztonságérzetet: egy konkrét cél, egy tartalék vagy egy fontos döntés?", "Milyen pénzügyi döntést vagy feladatot halogatsz, és mi segítene abban, hogy megtedd?", "Mi lenne az első apró lépés, amivel tudatosabbá tehetnéd a pénzügyeidet?"],
+ ["Milyen mozgásforma vagy egészséges szokás esne igazán jól a testednek, amit nem kötelességként élnél meg?", "Mi akadályoz abban, hogy többet törődj az egészségeddel, és hogyan tehetnéd könnyebbé az első lépést?", "Mikor és hogyan tudnál ezen a héten időt szánni magadra és a testedre?"],
+ ["Mit szeretnél három hónap múlva tudni vagy csinálni, amit most még nem?", "Mi az, ami leginkább segítene a fejlődésedben: több idő, új ismeretek vagy valaki támogatása?", "Mi az a konkrét dolog, amivel már ezen a héten közelebb kerülhetnél a célodhoz?"],
+ ["Mi kellene ahhoz, hogy a munkád jobban összhangban legyen azzal, amire szakmailag vágysz?", "Milyen lehetőséget vagy lépést halogatsz, pedig közelebb vihetne a céljaidhoz?", "Kitől kérhetnél visszajelzést, tanácsot vagy támogatást a szakmai fejlődésedhez?"],
+ ["Melyik baráti kapcsolatodra szeretnél több figyelmet fordítani, és mi lenne az első lépés?", "Mennyire tudsz önmagad lenni a baráti kapcsolataidban, és mitől lehetnének még mélyebbek ezek a kapcsolatok?", "Kinek esne jól, ha ma jelentkeznél nála?"],
+ ["Mit szeretnél másképp megélni a családi kapcsolataidban?", "Milyen közös szokás vagy apró rituálé hozhatna közelebb benneteket egymáshoz?", "Mit szeretnél elmondani vagy kérni a családodtól, amit eddig talán nem tettél meg?"],
+ ["Mire lenne most leginkább szükséged a szerelmi életedben: több figyelemre, intimitásra, biztonságra vagy valami másra?", "Mi az, ami rajtad múlik, és amivel hozzájárulhatnál egy számodra jobb szerelmi élethez?", "Milyen érzést, igényt vagy gondolatot szeretnél őszintén megosztani a másikkal – vagy tisztázni önmagadban?"],
+ ["Mikor érezted utoljára, hogy igazán kapcsolódsz önmagadhoz? Mi segített ebben?", "Milyen apró gyakorlat segítene abban, hogy több csendet és belső békét teremts az életedben?", "Mi vonja el most leginkább a figyelmedet a belső világodról, és min tudnál változtatni?"],
+ ["Milyen tevékenység közben érzed azt, hogy igazán önfeledt vagy, és elfelejted az időt?", "Mi akadályoz abban, hogy több időt adj annak, amit szeretsz csinálni?", "Mikor iktatod be a következő alkalmat, amit csak az öröm kedvéért szánsz magadra?"],
+ ["Melyik belső változásodra vagy a legbüszkébb az elmúlt időszakból?", "Milyen visszatérő gondolat vagy viselkedési minta akadályoz abban, hogy továbblépj?", "Miből fogod észrevenni, hogy közelebb kerültél ahhoz az emberhez, akivé válni szeretnél?"],
+ ["Mi az a cél, ami most a legfontosabb számodra, és mi lenne a következő konkrét lépés felé?", "Mi az, ami eddig jól működött a tervezésben, és min szeretnél változtatni?", "Mikor szánsz időt arra, hogy visszatekints az eredményeidre és újratervezd a következő időszakot?"],
 ];
 const anyWork=()=>S.work.some(w=>w===true);
 const workIdx=()=>S.work.map((w,i)=>w===true?i:-1).filter(i=>i>=0);
@@ -599,11 +605,13 @@ function rSummary(){
    <div class="sum-head"><h2 tabindex="-1" data-focus>${S.name?esc(S.name)+' életkereke':'Az életkerekem'}</h2>
    <p class="lead" style="margin:0">${fmtDate(S.started)}</p></div>
    <div class="sign"><p class="script">Köszönöm, hogy időt szántál magadra.</p>
-    <p>Ha nyitott vagy újabb kihívásokra, vagy segítségre van szükséged az önismereti utadon, szeretettel várlak egy egyéni beszélgetésre.</p>
-    <a class="btn" href="${CONFIG.CONTACT_URL}" target="_blank" rel="noopener">Érdekel</a>
-    <p class="small quiet" style="margin:1rem 0 0">Anita · cardcoaching.hu · info@cardcoaching.hu</p></div>
+    <p>Ez a kerék egy pillanatfelvétel arról, hogyan látod most az életed különböző területeit. Nem minősítés és nem végleges állapot, hanem egy kiindulópont: segít meglátni, mi az, ami jól működik, és mi az, ami több figyelmet kér.</p></div>
    <h3 class="how">Hogyan tovább?</h3>
-   <ul class="next-steps cols">${NEXT.map(n=>`<li><b>${n[0]}.</b> ${n[1]}</li>`).join('')}</ul>
+   <ul class="next-steps cols">${NEXT.map(n=>`<li><b>${n[0]}</b> ${n[1]}</li>`).join('')}</ul>
+   <div class="sign"><h3 style="margin:0 0 .6rem">Folytassuk együtt?</h3>
+    <p>Ha a gyakorlat során olyan kérdések merültek fel benned, amelyekkel szívesen foglalkoznál mélyebben, vagy nyitott vagy újabb önismereti kihívásokra, szeretettel várlak egy egyéni beszélgetésre.</p>
+    <a class="btn" href="${CONFIG.CONTACT_URL}" target="_blank" rel="noopener">Érdekel</a>
+    <p class="small quiet" style="margin:1rem 0 0">Anita · cardcoaching.hu · <a href="mailto:anita@cardcoaching.hu">anita@cardcoaching.hu</a></p></div>
    <div class="sum-grid">
     <div class="wheelbox">${wheelSVG({pfx:'s',desc,prev:prev&&prev.scores})}
      ${prev?`<p class="legend">A szaggatott vonal a legutóbbi kerekedet mutatja (${fmtDate(prev.ts)}).</p>`:''}</div>
@@ -732,15 +740,17 @@ function buildReport(){
      <h3>Jegyzeteid</h3><div class="rbox">${esc(S.notes2[i])}</div>
      <h3>Az első apró lépés</h3><div class="rbox">${esc(S.steps[i])}</div></div>`;
   });
-  h+=`<div class="rpage">${hd}<h1>Hogyan tovább?</h1><ul class="rnext">${NEXT.map(n=>`<li><b>${n[0]}.</b> ${n[1]}</li>`).join('')}</ul>
-   <div class="rsign"><p class="rscr">Köszönöm, hogy időt szántál magadra.</p><p>Ha nyitott vagy újabb kihívásokra, vagy segítségre van szükséged az önismereti utadon, szeretettel várlak egy egyéni beszélgetésre.</p><p class="rcon">Anita · cardcoaching.hu · info@cardcoaching.hu</p></div></div>`;
+  h+=`<div class="rpage">${hd}<p class="rscr">Köszönöm, hogy időt szántál magadra.</p><p>Ez a kerék egy pillanatfelvétel arról, hogyan látod most az életed különböző területeit. Nem minősítés és nem végleges állapot, hanem egy kiindulópont: segít meglátni, mi az, ami jól működik, és mi az, ami több figyelmet kér.</p>
+   <h1 style="margin-top:22px">Hogyan tovább?</h1><ul class="rnext">${NEXT.map(n=>`<li><b>${n[0]}</b> ${n[1]}</li>`).join('')}</ul>
+   <div class="rsign"><h3 style="margin-top:0">Folytassuk együtt?</h3><p>Ha a gyakorlat során olyan kérdések merültek fel benned, amelyekkel szívesen foglalkoznál mélyebben, vagy nyitott vagy újabb önismereti kihívásokra, szeretettel várlak egy egyéni beszélgetésre.</p><p class="rcon">Anita · cardcoaching.hu · anita@cardcoaching.hu</p></div></div>`;
   return h;
 }
 function buildBlankReport(){
   const hd=`<div class="rhd"><div class="rbrand"><svg width="30" height="30" viewBox="0 0 40 40" fill="none">${LOGO_PATHS}</svg><div>CARD COACHING<i>Kártyákkal másként</i></div></div><div class="rdate">cardcoaching.hu</div></div>`;
   const lines=n=>'<div class="rline"></div>'.repeat(n);
   let h=`<div class="rpage">${hd}<h1>Életkerék</h1><p class="rsub">átfogó kép az életedről</p>
-   <p>Végignézed az életed tizenkét területét. Mindegyiknél pontozod magad 0 és 10 között, aztán kártyát húzol, és hagyod, hogy megszólítson. A végén a kereken látod, hol vagy otthon, és hol vár változás.</p>
+   <p>Állj meg egy pillanatra, és nézz rá az életed tizenkét fontos területére. Mindegyiknél pontozd, mennyire vagy elégedett azzal, ahol most tartasz. Ezután húzz egy kártyát, és hagyd, hogy megszólítson.</p>
+   <p>A végén egyetlen kerékben láthatod, hogyan érzed magad az egyes területeken, mi az, ami jól működik, és mi az, ami talán több figyelmet kér.</p>
    <h3>Így használd</h3>
    <ol class="rhow">
     <li>Keverd meg a kártyáidat (például Dixit), és tedd le képpel lefelé.</li>
@@ -749,7 +759,7 @@ function buildBlankReport(){
     <li>Írd le, mit üzen neked a kártya, és mi lehet az első apró lépés.</li>
     <li>A végén színezd ki a kereket a pontszámaid szerint, és olvasd el a „Hogyan tovább?” oldalt.</li>
    </ol>
-   <p class="rsub" style="margin-top:18px">Nincs jó vagy rossz válasz. Pontozd magad őszintén, mintha egy barátodat pontoznád. Számolj 40–60 perccel, és nem kell egyben végigcsinálnod.</p>
+   <p class="rsub" style="margin-top:18px">Nincs jó vagy rossz válasz. Pontozd magad őszintén, úgy, ahogyan egy jó barátoddal beszélgetnél. Szánj rá 40–60 percet, és nem kell egyben végigcsinálnod.</p>
    <p class="rsub">Név: ______________________________ &nbsp;&nbsp; Dátum: ________________</p></div>`;
   h+=`<div class="rpage">${hd}<h2>Az életkerekem</h2>
    <p class="rsub">Színezd ki minden terület szeletét a pontszámod magasságáig (a középpont 0, a külső kör 10).</p>
@@ -757,15 +767,18 @@ function buildBlankReport(){
    <table class="rtab"><thead><tr><td></td><td>Pontszám</td><td>Dolgoznál rajta?</td></tr></thead><tbody>${AREAS.map((a,i)=>`<tr><td>${dotHTML(i)}${a.name}</td><td>&nbsp;&nbsp;&nbsp;&nbsp;/ 10</td><td>igen &nbsp; nem</td></tr>`).join('')}</tbody></table></div>`;
   AREAS.forEach((a,i)=>{
     h+=`<div class="rpage">${hd}<h2>${dotHTML(i)}${a.name}</h2>
+     <p class="rd">${a.d}</p>
      <div class="rscale">Pontszámom: ${Array.from({length:11},(_,n)=>`<span>${n}</span>`).join('')}</div>
+     <p class="rsub" style="margin:-8px 0 14px">Értékeld magad 0 és 10 között, ahol a 10 a legjobb. Légy őszinte: képzeld el, hogy egy jó barátodat értékeled.</p>
      <div class="rfp"><div class="rslot"><span>Ide tedd a kártyádat</span></div>
       <div class="rqs"><h3>Kérdések</h3><ul class="rq">${a.q.map(q=>`<li>${q}</li>`).join('')}</ul>
        <h3>Mit üzen neked a kártya?</h3>${lines(6)}</div></div>
      <h3>Az első apró lépés ezen a területen</h3>${lines(3)}
      <h3>Dolgozni szeretnék rajta?&nbsp;&nbsp; igen &nbsp; nem</h3></div>`;
   });
-  h+=`<div class="rpage">${hd}<h1>Hogyan tovább?</h1><ul class="rnext">${NEXT.map(n=>`<li><b>${n[0]}.</b> ${n[1]}</li>`).join('')}</ul>
-   <div class="rsign"><p class="rscr">Köszönöm, hogy időt szántál magadra.</p><p>Ha nyitott vagy újabb kihívásokra, vagy segítségre van szükséged az önismereti utadon, szeretettel várlak egy egyéni beszélgetésre.</p><p class="rcon">Anita · cardcoaching.hu · info@cardcoaching.hu</p></div></div>`;
+  h+=`<div class="rpage">${hd}<p class="rscr">Köszönöm, hogy időt szántál magadra.</p><p>Ez a kerék egy pillanatfelvétel arról, hogyan látod most az életed különböző területeit. Nem minősítés és nem végleges állapot, hanem egy kiindulópont: segít meglátni, mi az, ami jól működik, és mi az, ami több figyelmet kér.</p>
+   <h1 style="margin-top:22px">Hogyan tovább?</h1><ul class="rnext">${NEXT.map(n=>`<li><b>${n[0]}</b> ${n[1]}</li>`).join('')}</ul>
+   <div class="rsign"><h3 style="margin-top:0">Folytassuk együtt?</h3><p>Ha a gyakorlat során olyan kérdések merültek fel benned, amelyekkel szívesen foglalkoznál mélyebben, vagy nyitott vagy újabb önismereti kihívásokra, szeretettel várlak egy egyéni beszélgetésre.</p><p class="rcon">Anita · cardcoaching.hu · anita@cardcoaching.hu</p></div></div>`;
   return h;
 }
 function mountReport(blank){
